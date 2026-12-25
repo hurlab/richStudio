@@ -1,5 +1,20 @@
 # richStudio News
 
+## Changes in the next release (richR 0.2.1)
+
+### Enrichment engine
+* richStudio now runs on richR 0.2.1 and needs R 4.6 or newer. The same input gives the same enrichment table as before (terms, order, p-values and gene lists); richR's new significance defaults are not adopted.
+* Annotation cache entries are rebuilt once, and saved results record richR 0.2.1 as the engine version.
+* The network figure now draws an uploaded table with missing `Pvalue` values from the remaining rows instead of stopping.
+
+### Renamed KEGG pathways
+* richR 0.2.1 ships newer KEGG names: some pathways have a new `Term`, `Level2` or `Level3` label. Numbers and pathway ids are unchanged.
+* This matters when an old (saved before this release) and a new KEGG result are combined and a renamed pathway is in both:
+    * in a heatmap the pathway appears twice;
+    * in Hierarchical and DAVID-style clustering it counts as two terms, which can change the clusters;
+    * a Legacy Kappa run stops with a message that names the pathway.
+* Running the older gene list again on the current version avoids all three.
+
 ## Changes in version 0.1.5 (2025-12-05)
 
 ### New Features

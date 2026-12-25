@@ -1,5 +1,7 @@
 # Dependency migration deployment
 
+> **Note:** `scripts/deploy-dependency-update.sh` cannot run on R 4.6: it refuses any R other than 4.5.2. Use `scripts/deploy-r46-release.sh` instead. The rest of this page describes the earlier migration.
+
 This is a one-time, user-executed deployment procedure for the validated dependency migration. It is separate from migration acceptance: do not run it until the migration's required security, performance, compatibility, and test gates have passed and the exact release commit has been reviewed.
 
 The script targets only the measured Hurlab Shiny app: `100.94.67.89` (`Hurlab.und.nodak.edu`), `/home/juhur/shinyapps/richStudio`, with Shiny `run_as juhur` and R 4.5.2. It refuses a different server, app HEAD, R version, app configuration, dirty tracked checkout, or unexpected untracked or ignored app content. It allows only the known `.playwright-mcp/`, renv library, app logs, `.Renviron`, and the app-local `restart.txt` marker. The existing `.playwright-mcp/` directory remains in the preserved prior app tree.

@@ -2,6 +2,8 @@
 
 This guide covers deploying richStudio on a remote server with Shiny Server.
 
+> **Note:** From the richR 0.2.1 release on, the `renv::restore()` steps below and `scripts/deploy.sh` belong to the older route and cannot be used: `renv.lock` cannot be restored as a whole: it is a historical R 4.5.2 / Bioconductor 3.22 record, and its richR 0.2.1 entry needs R 4.6. Deploy with `scripts/deploy-r46-release.sh`, which builds a release-private R 4.6 library.
+
 ## Deployment Model
 
 richStudio uses a **git-based deployment** with **PREV-snapshot rollback**. The server holds a git clone of the repository; deploys are `git fetch + reset --hard` against a known SHA, preceded by a hardlinked snapshot of the previous state for instant rollback.
@@ -10,7 +12,7 @@ This replaces the older rsync-based workflow described in earlier revisions of t
 
 ## Prerequisites
 
-- R (>= 4.0.0) installed on the server
+- R (>= 4.6.0) installed on the server
 - Shiny Server installed and running
 - SSH access to the server with a key that allows passwordless login from your dev machine
 - `sudo` available on the server for the `shiny` user operations

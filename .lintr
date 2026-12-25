@@ -12,4 +12,4 @@ linters: linters_with_defaults(
     ),
     pipe_consistency_linter = pipe_consistency_linter("%>%")
   )
-# The package supports R 4.0; native pipes require R 4.1.
+# The package requires R 4.6; the code keeps the magrittr pipe throughout.

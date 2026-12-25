@@ -1,16 +1,16 @@
 # Dependency runtime: SPEC-DEPENDENCY-001
 
-The current pin is official hurlab richR 0.1.6 (commit `cd058a6105aa0427ec9fea9d63e26e007401a23f`, asset SHA256 `a88cfa6d287058873d5a43228a66504086bbd0b707b8dad6bb0d13f4b976529e`; 2026-11-05: 0.1.5 was the previous pin, `9be43abdae556d9f1df128149a70721f08ab7d25`). The original migration targeted official hurlab richR 0.1.5 and standalone richCluster 2.0.1. Installed consumer acceptance AC-001–AC-010 passed scoped verification under R 4.6.1. Independent consumer review returned PASS-WITH-DEBT; full-suite/overall-coverage/LSP gates and production execution remain unverified.
+The current pin is official hurlab richR 0.2.1 (commit `1f10a29646e546047634de4426dedfcbfa9982b7`, asset SHA256 `69342d3f790e4e9c58ddc6cf7432c9094394791741326f6f1022b63fef11ddab`; SPEC-WS-015: 0.1.6 was the previous pin, `cd058a6105aa0427ec9fea9d63e26e007401a23f`). The original migration targeted official hurlab richR 0.1.5 and standalone richCluster 2.0.1. Installed consumer acceptance AC-001–AC-010 passed scoped verification under R 4.6.1. Independent consumer review returned PASS-WITH-DEBT; full-suite/overall-coverage/LSP gates and production execution remain unverified.
 
 ## Exact source identities
 
 | Package | Version | Repository | Commit | Source archive SHA256 |
 |---|---|---|---|---|
-| richR | 0.1.6 | hurlab/richR | `cd058a6105aa0427ec9fea9d63e26e007401a23f` | `a88cfa6d287058873d5a43228a66504086bbd0b707b8dad6bb0d13f4b976529e` |
+| richR | 0.2.1 | hurlab/richR | `1f10a29646e546047634de4426dedfcbfa9982b7` | `69342d3f790e4e9c58ddc6cf7432c9094394791741326f6f1022b63fef11ddab` |
 | richCluster | 2.0.1 | hurlab/richCluster | `a0d1f630fbe64089ab38516116b78962672e6349` | `6abe64c1c156368afcd9fbec942fadf80848ba64c00dadeac6b2faff27b73c00` |
 | bioAnno | 0.99.45 | guokai8/bioAnno | `3c8936033b806b9f40c7028faa80e4971f6d0859` | `ddab5c458aee07253aedf26d137caeeb6e548538c1ef14f1d0cb27d4d1dc9da9` |
 
-bioAnno's lockfile revision is unchanged. DESCRIPTION records version floors and full-commit Remotes for richR and richCluster; renv.lock records their source pins. The targeted lock update adds standalone richCluster and its previously absent dependency records: data.tree, dotCall64, fields, maps, networkD3 and spam. The historical R 4.5.2/Bioconductor 3.22 lockfile baseline is retained. This task does not establish that its entire package closure restores under R 4.6.1/Bioconductor 3.23.
+bioAnno's lockfile revision is unchanged. DESCRIPTION records version floors and full-commit Remotes for richR and richCluster; renv.lock records their source pins. The targeted lock update adds standalone richCluster and its previously absent dependency records: data.tree, dotCall64, fields, maps, networkD3 and spam. The historical R 4.5.2/Bioconductor 3.22 lockfile baseline is retained, and `renv.lock` cannot be restored as a whole: it is a historical R 4.5.2 / Bioconductor 3.22 record, and its richR 0.2.1 entry needs R 4.6. Use `scripts/build-dev-rlib.sh` with `scripts/dev-r.sh` locally, `scripts/deploy-r46-release.sh` on the server, and on other systems install the packages on R 4.6 (README, Manual Installation).
 
 ## Isolated local verification
 
@@ -26,11 +26,11 @@ The new identity log records richR 0.1.5, richCluster 2.0.1 and bioAnno 0.99.45 
 
 The hashes above identify these exact downloads; they do not apply interchangeably to other archive endpoints or formats:
 
-- richR release-built R source package: `https://github.com/hurlab/richR/releases/download/v0.1.5/richR_0.1.5.tar.gz`.
+- richR release-built R source package: `https://github.com/hurlab/richR/releases/download/v0.2.1/richR_0.2.1.tar.gz`.
 - richCluster GitHub commit archive: `https://api.github.com/repos/hurlab/richCluster/tarball/a0d1f630fbe64089ab38516116b78962672e6349`.
 - bioAnno GitHub commit archive: `https://api.github.com/repos/guokai8/bioAnno/tarball/3c8936033b806b9f40c7028faa80e4971f6d0859`.
 
-The richR 0.1.5 release asset is 2,769,042 bytes. Verify each download's SHA256 before installation. The richR release asset is an R-built source tarball and can be passed directly to R CMD INSTALL:
+The richR 0.2.1 release asset is 3,743,210 bytes. Verify each download's SHA256 before installation. The richR release asset is an R-built source tarball and can be passed directly to R CMD INSTALL:
 
 ```bash
 R_LIBS_USER=/tmp/richstudio-dependency-adoption-v015-lib-20261020:/tmp/richstudio-dependency-adoption-lib-20261020:/home/juhur/R/x86_64-pc-linux-gnu-library/4.6 \
@@ -46,7 +46,7 @@ Install required dependencies into that task library first. Do not copy compiled
 
 Local runs must resolve the same package versions as CI and the live server (R 4.6.1, Bioconductor 3.23, Posit PPM noble binaries); a stale user library once passed tests on shiny 1.12 that broke on shiny 1.14. The dedicated library lives at `~/.local/share/richStudio/rlib-r46-ci`, outside git and outside `~/R`; override the location with `RICHSTUDIO_DEV_RLIB`.
 
-- `scripts/build-dev-rlib.sh` installs the full dependency closure of `DESCRIPTION` (plus the CI tools) into that library, then richR 0.1.5, bioAnno and richCluster from the pinned archives listed above. It aborts on any sha256 mismatch and only fills what is missing, so re-running is safe.
+- `scripts/build-dev-rlib.sh` installs the full dependency closure of `DESCRIPTION` (plus the CI tools) into that library, then richR 0.2.1, bioAnno and richCluster from the pinned archives listed above. It aborts on any sha256 mismatch and only fills what is missing, so re-running is safe.
 - `scripts/dev-r.sh <command...>` runs a command with the library first on `R_LIBS_USER`/`R_LIBS`, `RENV_CONFIG_AUTOLOADER_ENABLED=FALSE`, and prints an identity line (R, shiny, later, richR) to stderr.
 
 ```bash

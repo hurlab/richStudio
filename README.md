@@ -27,7 +27,9 @@ devtools::load_all()
 richStudio::launch_richStudio()
 ```
 
-### Using renv (Recommended for reproducibility)
+### Using renv (historical lockfile)
+
+> **Note:** `renv.lock` cannot be restored as a whole: it is a historical R 4.5.2 / Bioconductor 3.22 record, and its richR 0.2.1 entry needs R 4.6. Do not use `renv::restore()` to install. On Linux, use `scripts/build-dev-rlib.sh` and then `scripts/dev-r.sh`; on other systems, follow [Manual Installation](#manual-installation) on R 4.6.
 
 ```R
 renv::restore()
@@ -47,7 +49,7 @@ install.packages(c("shiny", "shinydashboard", "shinyjs", "shinyWidgets",
 BiocManager::install(c("AnnotationDbi", "org.Hs.eg.db"))
 
 # GitHub packages
-devtools::install_github("hurlab/richR")
+devtools::install_github("hurlab/richR@1f10a29646e546047634de4426dedfcbfa9982b7")
 devtools::install_github("guokai8/bioAnno")
 ```
 
@@ -148,6 +150,8 @@ richStudio/
 ## Development
 
 ### Build Commands
+
+> **Note:** `renv.lock` cannot be restored as a whole: it is a historical R 4.5.2 / Bioconductor 3.22 record, and its richR 0.2.1 entry needs R 4.6. On Linux, use `scripts/build-dev-rlib.sh` and `scripts/dev-r.sh` for the dependencies instead of the restore step below; on other systems, follow [Manual Installation](#manual-installation) on R 4.6.
 
 ```R
 # Restore dependencies

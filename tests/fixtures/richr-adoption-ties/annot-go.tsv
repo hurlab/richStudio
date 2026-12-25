@@ -1,0 +1,281 @@
+GeneID	GOALL	EVIDENCEALL	ONTOLOGYALL	Annot
+t001	GO:9000007	IEA	BP	tie process Hemostasis
+t002	GO:9000007	IEA	BP	tie process Hemostasis
+t003	GO:9000007	IEA	BP	tie process Hemostasis
+t004	GO:9000007	IEA	BP	tie process Hemostasis
+t005	GO:9000007	IEA	BP	tie process Hemostasis
+t006	GO:9000007	IEA	BP	tie process Hemostasis
+t007	GO:9000007	IEA	BP	tie process Hemostasis
+t008	GO:9000007	IEA	BP	tie process Hemostasis
+t009	GO:9000007	IEA	BP	tie process Hemostasis
+t010	GO:9000007	IEA	BP	tie process Hemostasis
+t011	GO:9000002	IEA	BP	tie process Muscle contraction
+t012	GO:9000002	IEA	BP	tie process Muscle contraction
+t013	GO:9000002	IEA	BP	tie process Muscle contraction
+t014	GO:9000002	IEA	BP	tie process Muscle contraction
+t015	GO:9000002	IEA	BP	tie process Muscle contraction
+t016	GO:9000002	IEA	BP	tie process Muscle contraction
+t017	GO:9000002	IEA	BP	tie process Muscle contraction
+t018	GO:9000002	IEA	BP	tie process Muscle contraction
+t019	GO:9000002	IEA	BP	tie process Muscle contraction
+t020	GO:9000002	IEA	BP	tie process Muscle contraction
+t021	GO:9000008	IEA	BP	tie process Apoptosis
+t022	GO:9000008	IEA	BP	tie process Apoptosis
+t023	GO:9000008	IEA	BP	tie process Apoptosis
+t024	GO:9000008	IEA	BP	tie process Apoptosis
+t025	GO:9000008	IEA	BP	tie process Apoptosis
+t026	GO:9000008	IEA	BP	tie process Apoptosis
+t027	GO:9000008	IEA	BP	tie process Apoptosis
+t028	GO:9000008	IEA	BP	tie process Apoptosis
+t029	GO:9000008	IEA	BP	tie process Apoptosis
+t030	GO:9000008	IEA	BP	tie process Apoptosis
+t031	GO:9000001	IEA	BP	tie process Reproduction
+t032	GO:9000001	IEA	BP	tie process Reproduction
+t033	GO:9000001	IEA	BP	tie process Reproduction
+t034	GO:9000001	IEA	BP	tie process Reproduction
+t035	GO:9000001	IEA	BP	tie process Reproduction
+t036	GO:9000001	IEA	BP	tie process Reproduction
+t037	GO:9000001	IEA	BP	tie process Reproduction
+t038	GO:9000001	IEA	BP	tie process Reproduction
+t039	GO:9000001	IEA	BP	tie process Reproduction
+t040	GO:9000001	IEA	BP	tie process Reproduction
+t041	GO:9000005	IEA	BP	tie process Drug ADME
+t042	GO:9000005	IEA	BP	tie process Drug ADME
+t043	GO:9000005	IEA	BP	tie process Drug ADME
+t044	GO:9000005	IEA	BP	tie process Drug ADME
+t045	GO:9000005	IEA	BP	tie process Drug ADME
+t046	GO:9000005	IEA	BP	tie process Drug ADME
+t047	GO:9000005	IEA	BP	tie process Drug ADME
+t048	GO:9000005	IEA	BP	tie process Drug ADME
+t049	GO:9000005	IEA	BP	tie process Drug ADME
+t050	GO:9000005	IEA	BP	tie process Drug ADME
+t051	GO:9000004	IEA	BP	tie process Cell Cycle
+t052	GO:9000004	IEA	BP	tie process Cell Cycle
+t053	GO:9000004	IEA	BP	tie process Cell Cycle
+t054	GO:9000004	IEA	BP	tie process Cell Cycle
+t055	GO:9000004	IEA	BP	tie process Cell Cycle
+t056	GO:9000004	IEA	BP	tie process Cell Cycle
+t057	GO:9000004	IEA	BP	tie process Cell Cycle
+t058	GO:9000004	IEA	BP	tie process Cell Cycle
+t059	GO:9000004	IEA	BP	tie process Cell Cycle
+t060	GO:9000004	IEA	BP	tie process Cell Cycle
+t061	GO:9000006	IEA	BP	tie process Signal Transduction
+t062	GO:9000006	IEA	BP	tie process Signal Transduction
+t063	GO:9000006	IEA	BP	tie process Signal Transduction
+t064	GO:9000006	IEA	BP	tie process Signal Transduction
+t065	GO:9000006	IEA	BP	tie process Signal Transduction
+t066	GO:9000006	IEA	BP	tie process Signal Transduction
+t067	GO:9000006	IEA	BP	tie process Signal Transduction
+t068	GO:9000006	IEA	BP	tie process Signal Transduction
+t069	GO:9000006	IEA	BP	tie process Signal Transduction
+t070	GO:9000006	IEA	BP	tie process Signal Transduction
+t071	GO:9000003	IEA	BP	tie process Autophagy
+t072	GO:9000003	IEA	BP	tie process Autophagy
+t073	GO:9000003	IEA	BP	tie process Autophagy
+t074	GO:9000003	IEA	BP	tie process Autophagy
+t075	GO:9000003	IEA	BP	tie process Autophagy
+t076	GO:9000003	IEA	BP	tie process Autophagy
+t077	GO:9000003	IEA	BP	tie process Autophagy
+t078	GO:9000003	IEA	BP	tie process Autophagy
+t079	GO:9000003	IEA	BP	tie process Autophagy
+t080	GO:9000003	IEA	BP	tie process Autophagy
+t081	GO:9999999	IEA	BP	tie process filler
+t082	GO:9999999	IEA	BP	tie process filler
+t083	GO:9999999	IEA	BP	tie process filler
+t084	GO:9999999	IEA	BP	tie process filler
+t085	GO:9999999	IEA	BP	tie process filler
+t086	GO:9999999	IEA	BP	tie process filler
+t087	GO:9999999	IEA	BP	tie process filler
+t088	GO:9999999	IEA	BP	tie process filler
+t089	GO:9999999	IEA	BP	tie process filler
+t090	GO:9999999	IEA	BP	tie process filler
+t091	GO:9999999	IEA	BP	tie process filler
+t092	GO:9999999	IEA	BP	tie process filler
+t093	GO:9999999	IEA	BP	tie process filler
+t094	GO:9999999	IEA	BP	tie process filler
+t095	GO:9999999	IEA	BP	tie process filler
+t096	GO:9999999	IEA	BP	tie process filler
+t097	GO:9999999	IEA	BP	tie process filler
+t098	GO:9999999	IEA	BP	tie process filler
+t099	GO:9999999	IEA	BP	tie process filler
+t100	GO:9999999	IEA	BP	tie process filler
+t101	GO:9999999	IEA	BP	tie process filler
+t102	GO:9999999	IEA	BP	tie process filler
+t103	GO:9999999	IEA	BP	tie process filler
+t104	GO:9999999	IEA	BP	tie process filler
+t105	GO:9999999	IEA	BP	tie process filler
+t106	GO:9999999	IEA	BP	tie process filler
+t107	GO:9999999	IEA	BP	tie process filler
+t108	GO:9999999	IEA	BP	tie process filler
+t109	GO:9999999	IEA	BP	tie process filler
+t110	GO:9999999	IEA	BP	tie process filler
+t111	GO:9999999	IEA	BP	tie process filler
+t112	GO:9999999	IEA	BP	tie process filler
+t113	GO:9999999	IEA	BP	tie process filler
+t114	GO:9999999	IEA	BP	tie process filler
+t115	GO:9999999	IEA	BP	tie process filler
+t116	GO:9999999	IEA	BP	tie process filler
+t117	GO:9999999	IEA	BP	tie process filler
+t118	GO:9999999	IEA	BP	tie process filler
+t119	GO:9999999	IEA	BP	tie process filler
+t120	GO:9999999	IEA	BP	tie process filler
+t121	GO:9999999	IEA	BP	tie process filler
+t122	GO:9999999	IEA	BP	tie process filler
+t123	GO:9999999	IEA	BP	tie process filler
+t124	GO:9999999	IEA	BP	tie process filler
+t125	GO:9999999	IEA	BP	tie process filler
+t126	GO:9999999	IEA	BP	tie process filler
+t127	GO:9999999	IEA	BP	tie process filler
+t128	GO:9999999	IEA	BP	tie process filler
+t129	GO:9999999	IEA	BP	tie process filler
+t130	GO:9999999	IEA	BP	tie process filler
+t131	GO:9999999	IEA	BP	tie process filler
+t132	GO:9999999	IEA	BP	tie process filler
+t133	GO:9999999	IEA	BP	tie process filler
+t134	GO:9999999	IEA	BP	tie process filler
+t135	GO:9999999	IEA	BP	tie process filler
+t136	GO:9999999	IEA	BP	tie process filler
+t137	GO:9999999	IEA	BP	tie process filler
+t138	GO:9999999	IEA	BP	tie process filler
+t139	GO:9999999	IEA	BP	tie process filler
+t140	GO:9999999	IEA	BP	tie process filler
+t141	GO:9999999	IEA	BP	tie process filler
+t142	GO:9999999	IEA	BP	tie process filler
+t143	GO:9999999	IEA	BP	tie process filler
+t144	GO:9999999	IEA	BP	tie process filler
+t145	GO:9999999	IEA	BP	tie process filler
+t146	GO:9999999	IEA	BP	tie process filler
+t147	GO:9999999	IEA	BP	tie process filler
+t148	GO:9999999	IEA	BP	tie process filler
+t149	GO:9999999	IEA	BP	tie process filler
+t150	GO:9999999	IEA	BP	tie process filler
+t151	GO:9999999	IEA	BP	tie process filler
+t152	GO:9999999	IEA	BP	tie process filler
+t153	GO:9999999	IEA	BP	tie process filler
+t154	GO:9999999	IEA	BP	tie process filler
+t155	GO:9999999	IEA	BP	tie process filler
+t156	GO:9999999	IEA	BP	tie process filler
+t157	GO:9999999	IEA	BP	tie process filler
+t158	GO:9999999	IEA	BP	tie process filler
+t159	GO:9999999	IEA	BP	tie process filler
+t160	GO:9999999	IEA	BP	tie process filler
+t161	GO:9999999	IEA	BP	tie process filler
+t162	GO:9999999	IEA	BP	tie process filler
+t163	GO:9999999	IEA	BP	tie process filler
+t164	GO:9999999	IEA	BP	tie process filler
+t165	GO:9999999	IEA	BP	tie process filler
+t166	GO:9999999	IEA	BP	tie process filler
+t167	GO:9999999	IEA	BP	tie process filler
+t168	GO:9999999	IEA	BP	tie process filler
+t169	GO:9999999	IEA	BP	tie process filler
+t170	GO:9999999	IEA	BP	tie process filler
+t171	GO:9999999	IEA	BP	tie process filler
+t172	GO:9999999	IEA	BP	tie process filler
+t173	GO:9999999	IEA	BP	tie process filler
+t174	GO:9999999	IEA	BP	tie process filler
+t175	GO:9999999	IEA	BP	tie process filler
+t176	GO:9999999	IEA	BP	tie process filler
+t177	GO:9999999	IEA	BP	tie process filler
+t178	GO:9999999	IEA	BP	tie process filler
+t179	GO:9999999	IEA	BP	tie process filler
+t180	GO:9999999	IEA	BP	tie process filler
+t181	GO:9999999	IEA	BP	tie process filler
+t182	GO:9999999	IEA	BP	tie process filler
+t183	GO:9999999	IEA	BP	tie process filler
+t184	GO:9999999	IEA	BP	tie process filler
+t185	GO:9999999	IEA	BP	tie process filler
+t186	GO:9999999	IEA	BP	tie process filler
+t187	GO:9999999	IEA	BP	tie process filler
+t188	GO:9999999	IEA	BP	tie process filler
+t189	GO:9999999	IEA	BP	tie process filler
+t190	GO:9999999	IEA	BP	tie process filler
+t191	GO:9999999	IEA	BP	tie process filler
+t192	GO:9999999	IEA	BP	tie process filler
+t193	GO:9999999	IEA	BP	tie process filler
+t194	GO:9999999	IEA	BP	tie process filler
+t195	GO:9999999	IEA	BP	tie process filler
+t196	GO:9999999	IEA	BP	tie process filler
+t197	GO:9999999	IEA	BP	tie process filler
+t198	GO:9999999	IEA	BP	tie process filler
+t199	GO:9999999	IEA	BP	tie process filler
+t200	GO:9999999	IEA	BP	tie process filler
+t201	GO:9999999	IEA	BP	tie process filler
+t202	GO:9999999	IEA	BP	tie process filler
+t203	GO:9999999	IEA	BP	tie process filler
+t204	GO:9999999	IEA	BP	tie process filler
+t205	GO:9999999	IEA	BP	tie process filler
+t206	GO:9999999	IEA	BP	tie process filler
+t207	GO:9999999	IEA	BP	tie process filler
+t208	GO:9999999	IEA	BP	tie process filler
+t209	GO:9999999	IEA	BP	tie process filler
+t210	GO:9999999	IEA	BP	tie process filler
+t211	GO:9999999	IEA	BP	tie process filler
+t212	GO:9999999	IEA	BP	tie process filler
+t213	GO:9999999	IEA	BP	tie process filler
+t214	GO:9999999	IEA	BP	tie process filler
+t215	GO:9999999	IEA	BP	tie process filler
+t216	GO:9999999	IEA	BP	tie process filler
+t217	GO:9999999	IEA	BP	tie process filler
+t218	GO:9999999	IEA	BP	tie process filler
+t219	GO:9999999	IEA	BP	tie process filler
+t220	GO:9999999	IEA	BP	tie process filler
+t221	GO:9999999	IEA	BP	tie process filler
+t222	GO:9999999	IEA	BP	tie process filler
+t223	GO:9999999	IEA	BP	tie process filler
+t224	GO:9999999	IEA	BP	tie process filler
+t225	GO:9999999	IEA	BP	tie process filler
+t226	GO:9999999	IEA	BP	tie process filler
+t227	GO:9999999	IEA	BP	tie process filler
+t228	GO:9999999	IEA	BP	tie process filler
+t229	GO:9999999	IEA	BP	tie process filler
+t230	GO:9999999	IEA	BP	tie process filler
+t231	GO:9999999	IEA	BP	tie process filler
+t232	GO:9999999	IEA	BP	tie process filler
+t233	GO:9999999	IEA	BP	tie process filler
+t234	GO:9999999	IEA	BP	tie process filler
+t235	GO:9999999	IEA	BP	tie process filler
+t236	GO:9999999	IEA	BP	tie process filler
+t237	GO:9999999	IEA	BP	tie process filler
+t238	GO:9999999	IEA	BP	tie process filler
+t239	GO:9999999	IEA	BP	tie process filler
+t240	GO:9999999	IEA	BP	tie process filler
+t241	GO:9999999	IEA	BP	tie process filler
+t242	GO:9999999	IEA	BP	tie process filler
+t243	GO:9999999	IEA	BP	tie process filler
+t244	GO:9999999	IEA	BP	tie process filler
+t245	GO:9999999	IEA	BP	tie process filler
+t246	GO:9999999	IEA	BP	tie process filler
+t247	GO:9999999	IEA	BP	tie process filler
+t248	GO:9999999	IEA	BP	tie process filler
+t249	GO:9999999	IEA	BP	tie process filler
+t250	GO:9999999	IEA	BP	tie process filler
+t251	GO:9999999	IEA	BP	tie process filler
+t252	GO:9999999	IEA	BP	tie process filler
+t253	GO:9999999	IEA	BP	tie process filler
+t254	GO:9999999	IEA	BP	tie process filler
+t255	GO:9999999	IEA	BP	tie process filler
+t256	GO:9999999	IEA	BP	tie process filler
+t257	GO:9999999	IEA	BP	tie process filler
+t258	GO:9999999	IEA	BP	tie process filler
+t259	GO:9999999	IEA	BP	tie process filler
+t260	GO:9999999	IEA	BP	tie process filler
+t261	GO:9999999	IEA	BP	tie process filler
+t262	GO:9999999	IEA	BP	tie process filler
+t263	GO:9999999	IEA	BP	tie process filler
+t264	GO:9999999	IEA	BP	tie process filler
+t265	GO:9999999	IEA	BP	tie process filler
+t266	GO:9999999	IEA	BP	tie process filler
+t267	GO:9999999	IEA	BP	tie process filler
+t268	GO:9999999	IEA	BP	tie process filler
+t269	GO:9999999	IEA	BP	tie process filler
+t270	GO:9999999	IEA	BP	tie process filler
+t271	GO:9999999	IEA	BP	tie process filler
+t272	GO:9999999	IEA	BP	tie process filler
+t273	GO:9999999	IEA	BP	tie process filler
+t274	GO:9999999	IEA	BP	tie process filler
+t275	GO:9999999	IEA	BP	tie process filler
+t276	GO:9999999	IEA	BP	tie process filler
+t277	GO:9999999	IEA	BP	tie process filler
+t278	GO:9999999	IEA	BP	tie process filler
+t279	GO:9999999	IEA	BP	tie process filler
+t280	GO:9999999	IEA	BP	tie process filler

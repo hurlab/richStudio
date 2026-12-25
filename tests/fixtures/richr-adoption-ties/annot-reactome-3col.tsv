@@ -1,0 +1,281 @@
+GeneID	Term	Annot
+t001	R-HSA-9000003	Hemostasis
+t002	R-HSA-9000003	Hemostasis
+t003	R-HSA-9000003	Hemostasis
+t004	R-HSA-9000003	Hemostasis
+t005	R-HSA-9000003	Hemostasis
+t006	R-HSA-9000003	Hemostasis
+t007	R-HSA-9000003	Hemostasis
+t008	R-HSA-9000003	Hemostasis
+t009	R-HSA-9000003	Hemostasis
+t010	R-HSA-9000003	Hemostasis
+t011	R-HSA-9000008	Muscle contraction
+t012	R-HSA-9000008	Muscle contraction
+t013	R-HSA-9000008	Muscle contraction
+t014	R-HSA-9000008	Muscle contraction
+t015	R-HSA-9000008	Muscle contraction
+t016	R-HSA-9000008	Muscle contraction
+t017	R-HSA-9000008	Muscle contraction
+t018	R-HSA-9000008	Muscle contraction
+t019	R-HSA-9000008	Muscle contraction
+t020	R-HSA-9000008	Muscle contraction
+t021	R-HSA-9000001	Apoptosis
+t022	R-HSA-9000001	Apoptosis
+t023	R-HSA-9000001	Apoptosis
+t024	R-HSA-9000001	Apoptosis
+t025	R-HSA-9000001	Apoptosis
+t026	R-HSA-9000001	Apoptosis
+t027	R-HSA-9000001	Apoptosis
+t028	R-HSA-9000001	Apoptosis
+t029	R-HSA-9000001	Apoptosis
+t030	R-HSA-9000001	Apoptosis
+t031	R-HSA-9000006	Reproduction
+t032	R-HSA-9000006	Reproduction
+t033	R-HSA-9000006	Reproduction
+t034	R-HSA-9000006	Reproduction
+t035	R-HSA-9000006	Reproduction
+t036	R-HSA-9000006	Reproduction
+t037	R-HSA-9000006	Reproduction
+t038	R-HSA-9000006	Reproduction
+t039	R-HSA-9000006	Reproduction
+t040	R-HSA-9000006	Reproduction
+t041	R-HSA-9000002	Drug ADME
+t042	R-HSA-9000002	Drug ADME
+t043	R-HSA-9000002	Drug ADME
+t044	R-HSA-9000002	Drug ADME
+t045	R-HSA-9000002	Drug ADME
+t046	R-HSA-9000002	Drug ADME
+t047	R-HSA-9000002	Drug ADME
+t048	R-HSA-9000002	Drug ADME
+t049	R-HSA-9000002	Drug ADME
+t050	R-HSA-9000002	Drug ADME
+t051	R-HSA-9000007	Cell Cycle
+t052	R-HSA-9000007	Cell Cycle
+t053	R-HSA-9000007	Cell Cycle
+t054	R-HSA-9000007	Cell Cycle
+t055	R-HSA-9000007	Cell Cycle
+t056	R-HSA-9000007	Cell Cycle
+t057	R-HSA-9000007	Cell Cycle
+t058	R-HSA-9000007	Cell Cycle
+t059	R-HSA-9000007	Cell Cycle
+t060	R-HSA-9000007	Cell Cycle
+t061	R-HSA-9000004	Signal Transduction
+t062	R-HSA-9000004	Signal Transduction
+t063	R-HSA-9000004	Signal Transduction
+t064	R-HSA-9000004	Signal Transduction
+t065	R-HSA-9000004	Signal Transduction
+t066	R-HSA-9000004	Signal Transduction
+t067	R-HSA-9000004	Signal Transduction
+t068	R-HSA-9000004	Signal Transduction
+t069	R-HSA-9000004	Signal Transduction
+t070	R-HSA-9000004	Signal Transduction
+t071	R-HSA-9000005	Autophagy
+t072	R-HSA-9000005	Autophagy
+t073	R-HSA-9000005	Autophagy
+t074	R-HSA-9000005	Autophagy
+t075	R-HSA-9000005	Autophagy
+t076	R-HSA-9000005	Autophagy
+t077	R-HSA-9000005	Autophagy
+t078	R-HSA-9000005	Autophagy
+t079	R-HSA-9000005	Autophagy
+t080	R-HSA-9000005	Autophagy
+t081	R-HSA-9999999	Metabolism
+t082	R-HSA-9999999	Metabolism
+t083	R-HSA-9999999	Metabolism
+t084	R-HSA-9999999	Metabolism
+t085	R-HSA-9999999	Metabolism
+t086	R-HSA-9999999	Metabolism
+t087	R-HSA-9999999	Metabolism
+t088	R-HSA-9999999	Metabolism
+t089	R-HSA-9999999	Metabolism
+t090	R-HSA-9999999	Metabolism
+t091	R-HSA-9999999	Metabolism
+t092	R-HSA-9999999	Metabolism
+t093	R-HSA-9999999	Metabolism
+t094	R-HSA-9999999	Metabolism
+t095	R-HSA-9999999	Metabolism
+t096	R-HSA-9999999	Metabolism
+t097	R-HSA-9999999	Metabolism
+t098	R-HSA-9999999	Metabolism
+t099	R-HSA-9999999	Metabolism
+t100	R-HSA-9999999	Metabolism
+t101	R-HSA-9999999	Metabolism
+t102	R-HSA-9999999	Metabolism
+t103	R-HSA-9999999	Metabolism
+t104	R-HSA-9999999	Metabolism
+t105	R-HSA-9999999	Metabolism
+t106	R-HSA-9999999	Metabolism
+t107	R-HSA-9999999	Metabolism
+t108	R-HSA-9999999	Metabolism
+t109	R-HSA-9999999	Metabolism
+t110	R-HSA-9999999	Metabolism
+t111	R-HSA-9999999	Metabolism
+t112	R-HSA-9999999	Metabolism
+t113	R-HSA-9999999	Metabolism
+t114	R-HSA-9999999	Metabolism
+t115	R-HSA-9999999	Metabolism
+t116	R-HSA-9999999	Metabolism
+t117	R-HSA-9999999	Metabolism
+t118	R-HSA-9999999	Metabolism
+t119	R-HSA-9999999	Metabolism
+t120	R-HSA-9999999	Metabolism
+t121	R-HSA-9999999	Metabolism
+t122	R-HSA-9999999	Metabolism
+t123	R-HSA-9999999	Metabolism
+t124	R-HSA-9999999	Metabolism
+t125	R-HSA-9999999	Metabolism
+t126	R-HSA-9999999	Metabolism
+t127	R-HSA-9999999	Metabolism
+t128	R-HSA-9999999	Metabolism
+t129	R-HSA-9999999	Metabolism
+t130	R-HSA-9999999	Metabolism
+t131	R-HSA-9999999	Metabolism
+t132	R-HSA-9999999	Metabolism
+t133	R-HSA-9999999	Metabolism
+t134	R-HSA-9999999	Metabolism
+t135	R-HSA-9999999	Metabolism
+t136	R-HSA-9999999	Metabolism
+t137	R-HSA-9999999	Metabolism
+t138	R-HSA-9999999	Metabolism
+t139	R-HSA-9999999	Metabolism
+t140	R-HSA-9999999	Metabolism
+t141	R-HSA-9999999	Metabolism
+t142	R-HSA-9999999	Metabolism
+t143	R-HSA-9999999	Metabolism
+t144	R-HSA-9999999	Metabolism
+t145	R-HSA-9999999	Metabolism
+t146	R-HSA-9999999	Metabolism
+t147	R-HSA-9999999	Metabolism
+t148	R-HSA-9999999	Metabolism
+t149	R-HSA-9999999	Metabolism
+t150	R-HSA-9999999	Metabolism
+t151	R-HSA-9999999	Metabolism
+t152	R-HSA-9999999	Metabolism
+t153	R-HSA-9999999	Metabolism
+t154	R-HSA-9999999	Metabolism
+t155	R-HSA-9999999	Metabolism
+t156	R-HSA-9999999	Metabolism
+t157	R-HSA-9999999	Metabolism
+t158	R-HSA-9999999	Metabolism
+t159	R-HSA-9999999	Metabolism
+t160	R-HSA-9999999	Metabolism
+t161	R-HSA-9999999	Metabolism
+t162	R-HSA-9999999	Metabolism
+t163	R-HSA-9999999	Metabolism
+t164	R-HSA-9999999	Metabolism
+t165	R-HSA-9999999	Metabolism
+t166	R-HSA-9999999	Metabolism
+t167	R-HSA-9999999	Metabolism
+t168	R-HSA-9999999	Metabolism
+t169	R-HSA-9999999	Metabolism
+t170	R-HSA-9999999	Metabolism
+t171	R-HSA-9999999	Metabolism
+t172	R-HSA-9999999	Metabolism
+t173	R-HSA-9999999	Metabolism
+t174	R-HSA-9999999	Metabolism
+t175	R-HSA-9999999	Metabolism
+t176	R-HSA-9999999	Metabolism
+t177	R-HSA-9999999	Metabolism
+t178	R-HSA-9999999	Metabolism
+t179	R-HSA-9999999	Metabolism
+t180	R-HSA-9999999	Metabolism
+t181	R-HSA-9999999	Metabolism
+t182	R-HSA-9999999	Metabolism
+t183	R-HSA-9999999	Metabolism
+t184	R-HSA-9999999	Metabolism
+t185	R-HSA-9999999	Metabolism
+t186	R-HSA-9999999	Metabolism
+t187	R-HSA-9999999	Metabolism
+t188	R-HSA-9999999	Metabolism
+t189	R-HSA-9999999	Metabolism
+t190	R-HSA-9999999	Metabolism
+t191	R-HSA-9999999	Metabolism
+t192	R-HSA-9999999	Metabolism
+t193	R-HSA-9999999	Metabolism
+t194	R-HSA-9999999	Metabolism
+t195	R-HSA-9999999	Metabolism
+t196	R-HSA-9999999	Metabolism
+t197	R-HSA-9999999	Metabolism
+t198	R-HSA-9999999	Metabolism
+t199	R-HSA-9999999	Metabolism
+t200	R-HSA-9999999	Metabolism
+t201	R-HSA-9999999	Metabolism
+t202	R-HSA-9999999	Metabolism
+t203	R-HSA-9999999	Metabolism
+t204	R-HSA-9999999	Metabolism
+t205	R-HSA-9999999	Metabolism
+t206	R-HSA-9999999	Metabolism
+t207	R-HSA-9999999	Metabolism
+t208	R-HSA-9999999	Metabolism
+t209	R-HSA-9999999	Metabolism
+t210	R-HSA-9999999	Metabolism
+t211	R-HSA-9999999	Metabolism
+t212	R-HSA-9999999	Metabolism
+t213	R-HSA-9999999	Metabolism
+t214	R-HSA-9999999	Metabolism
+t215	R-HSA-9999999	Metabolism
+t216	R-HSA-9999999	Metabolism
+t217	R-HSA-9999999	Metabolism
+t218	R-HSA-9999999	Metabolism
+t219	R-HSA-9999999	Metabolism
+t220	R-HSA-9999999	Metabolism
+t221	R-HSA-9999999	Metabolism
+t222	R-HSA-9999999	Metabolism
+t223	R-HSA-9999999	Metabolism
+t224	R-HSA-9999999	Metabolism
+t225	R-HSA-9999999	Metabolism
+t226	R-HSA-9999999	Metabolism
+t227	R-HSA-9999999	Metabolism
+t228	R-HSA-9999999	Metabolism
+t229	R-HSA-9999999	Metabolism
+t230	R-HSA-9999999	Metabolism
+t231	R-HSA-9999999	Metabolism
+t232	R-HSA-9999999	Metabolism
+t233	R-HSA-9999999	Metabolism
+t234	R-HSA-9999999	Metabolism
+t235	R-HSA-9999999	Metabolism
+t236	R-HSA-9999999	Metabolism
+t237	R-HSA-9999999	Metabolism
+t238	R-HSA-9999999	Metabolism
+t239	R-HSA-9999999	Metabolism
+t240	R-HSA-9999999	Metabolism
+t241	R-HSA-9999999	Metabolism
+t242	R-HSA-9999999	Metabolism
+t243	R-HSA-9999999	Metabolism
+t244	R-HSA-9999999	Metabolism
+t245	R-HSA-9999999	Metabolism
+t246	R-HSA-9999999	Metabolism
+t247	R-HSA-9999999	Metabolism
+t248	R-HSA-9999999	Metabolism
+t249	R-HSA-9999999	Metabolism
+t250	R-HSA-9999999	Metabolism
+t251	R-HSA-9999999	Metabolism
+t252	R-HSA-9999999	Metabolism
+t253	R-HSA-9999999	Metabolism
+t254	R-HSA-9999999	Metabolism
+t255	R-HSA-9999999	Metabolism
+t256	R-HSA-9999999	Metabolism
+t257	R-HSA-9999999	Metabolism
+t258	R-HSA-9999999	Metabolism
+t259	R-HSA-9999999	Metabolism
+t260	R-HSA-9999999	Metabolism
+t261	R-HSA-9999999	Metabolism
+t262	R-HSA-9999999	Metabolism
+t263	R-HSA-9999999	Metabolism
+t264	R-HSA-9999999	Metabolism
+t265	R-HSA-9999999	Metabolism
+t266	R-HSA-9999999	Metabolism
+t267	R-HSA-9999999	Metabolism
+t268	R-HSA-9999999	Metabolism
+t269	R-HSA-9999999	Metabolism
+t270	R-HSA-9999999	Metabolism
+t271	R-HSA-9999999	Metabolism
+t272	R-HSA-9999999	Metabolism
+t273	R-HSA-9999999	Metabolism
+t274	R-HSA-9999999	Metabolism
+t275	R-HSA-9999999	Metabolism
+t276	R-HSA-9999999	Metabolism
+t277	R-HSA-9999999	Metabolism
+t278	R-HSA-9999999	Metabolism
+t279	R-HSA-9999999	Metabolism
+t280	R-HSA-9999999	Metabolism

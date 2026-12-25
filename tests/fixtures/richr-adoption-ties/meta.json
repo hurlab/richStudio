@@ -1,0 +1,46 @@
+{
+  "richR": "0.1.6",
+  "R": "4.6.2",
+  "tables": {
+    "go": {
+      "Annot": "character",
+      "Term": "character",
+      "Annotated": "integer",
+      "Significant": "integer",
+      "RichFactor": "numeric",
+      "FoldEnrichment": "numeric",
+      "zscore": "numeric",
+      "Pvalue": "numeric",
+      "Padj": "numeric",
+      "GeneID": "character"
+    },
+    "kegg": {
+      "Annot": "character",
+      "Term": "character",
+      "Annotated": "integer",
+      "Significant": "integer",
+      "RichFactor": "numeric",
+      "FoldEnrichment": "numeric",
+      "zscore": "numeric",
+      "Pvalue": "numeric",
+      "Padj": "numeric",
+      "GeneID": "character",
+      "ko": "character",
+      "Level3": "character",
+      "Level2": "character",
+      "Level1": "character"
+    },
+    "reactome": {
+      "Annot": "character",
+      "Term": "character",
+      "Annotated": "integer",
+      "Significant": "integer",
+      "RichFactor": "numeric",
+      "FoldEnrichment": "numeric",
+      "zscore": "numeric",
+      "Pvalue": "numeric",
+      "Padj": "numeric",
+      "GeneID": "character"
+    }
+  }
+}

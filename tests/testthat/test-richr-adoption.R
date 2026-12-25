@@ -481,3 +481,59 @@ test_that("AC-019 a row with a missing Pvalue changes nothing in the network fig
                                simplifyVector = FALSE)
   expect_identical(richr_adoption_json(values), golden)
 })
+
+# ---- the strict p-value boundary ------------------------------------------------
+
+test_that("AC-003 a term whose raw Pvalue is exactly 0.05 is left out", {
+  # Six annotated genes, a 3-gene term, and those 3 genes as the query: p = 1/20.
+  ids <- paste0("g", 1:6)
+  two <- function(first, second) rep(c(first, second), each = 3L)
+  frames <- list(
+    go = data.frame(GeneID = ids, GOALL = two("GO:9000001", "GO:9000002"), EVIDENCEALL = "IEA",
+                    ONTOLOGYALL = "BP", Annot = two("first process", "second process")),
+    kegg = data.frame(GeneID = ids, PATH = two("00010", "00020"),
+                      Annot = two("first pathway", "second pathway")),
+    reactome = data.frame(GeneID = ids, Annot = two("Apoptosis", "Hemostasis"))
+  )
+  query <- ids[1:3]
+  for (route in richr_adoption_routes) {
+    annot <- richr_adoption_annot(route, frames[[route]])
+    # Control: the term passes the rest of the rule, and richR itself keeps the row once
+    # its own size floor (minGSSize, 10 by default) is lowered.
+    bare <- switch(route,
+      go = richR::richGO(x = query, godata = annot, ontology = "BP", pvalue = 0.05, padj = NULL,
+                         minGSSize = 1),
+      kegg = richR::richKEGG(x = query, kodata = annot, pvalue = 0.05, padj = NULL, minGSSize = 1),
+      reactome = richR::enrich(x = query, object = annot, pvalue = 0.05, padj = NULL, minGSSize = 1)
+    )@result
+    expect_identical(bare$Pvalue, 0.05, info = route)
+    expect_identical(as.numeric(bare$RichFactor), 1, info = route)
+    app <- richr_adoption_enrich(route, query, builder = function(species, keytype, anntype) annot)
+    expect_identical(nrow(app), 0L, info = route)
+  }
+})
+
+# ---- rows with equal p-values ----------------------------------------------------
+
+# The goldens above hold no tie. These were captured on richR 0.1.6 by
+# ../fixtures/richr-adoption-ties/make-tie-goldens.R.
+test_that("AC-003 rows with equal p-values keep the richR 0.1.6 order", {
+  ties <- richr_adoption_path(file.path("..", "richr-adoption-ties"))
+  withr::local_options(richstudio.richr_adoption_root = ties)
+  expect_identical(richr_adoption_meta()$richR, "0.1.6")
+  query <- richr_adoption_query("main")
+  for (route in richr_adoption_routes) {
+    golden <- richr_adoption_golden(route)
+    expect_identical(as.integer(table(golden$Pvalue)), c(4L, 4L), info = route)
+    # Within the ties the order is not the key order.
+    expect_false(identical(golden$Annot, golden$Annot[order(golden$Pvalue, golden$Annot)]),
+                 info = route)
+    actual <- richr_adoption_enrich(route, query)
+    expect_identical(richr_adoption_route_diff(actual, route, golden), character(0), info = route)
+  }
+  # The three-column Reactome frame that richR 0.2.1 builds.
+  actual <- richr_adoption_enrich("reactome", query,
+                                  builder = richr_adoption_builder("reactome3"))
+  expect_identical(richr_adoption_route_diff(actual, "reactome",
+                                             richr_adoption_golden("reactome")), character(0))
+})

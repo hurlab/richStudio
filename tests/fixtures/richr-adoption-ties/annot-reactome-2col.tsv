@@ -1,0 +1,281 @@
+GeneID	Annot
+t001	Hemostasis
+t002	Hemostasis
+t003	Hemostasis
+t004	Hemostasis
+t005	Hemostasis
+t006	Hemostasis
+t007	Hemostasis
+t008	Hemostasis
+t009	Hemostasis
+t010	Hemostasis
+t011	Muscle contraction
+t012	Muscle contraction
+t013	Muscle contraction
+t014	Muscle contraction
+t015	Muscle contraction
+t016	Muscle contraction
+t017	Muscle contraction
+t018	Muscle contraction
+t019	Muscle contraction
+t020	Muscle contraction
+t021	Apoptosis
+t022	Apoptosis
+t023	Apoptosis
+t024	Apoptosis
+t025	Apoptosis
+t026	Apoptosis
+t027	Apoptosis
+t028	Apoptosis
+t029	Apoptosis
+t030	Apoptosis
+t031	Reproduction
+t032	Reproduction
+t033	Reproduction
+t034	Reproduction
+t035	Reproduction
+t036	Reproduction
+t037	Reproduction
+t038	Reproduction
+t039	Reproduction
+t040	Reproduction
+t041	Drug ADME
+t042	Drug ADME
+t043	Drug ADME
+t044	Drug ADME
+t045	Drug ADME
+t046	Drug ADME
+t047	Drug ADME
+t048	Drug ADME
+t049	Drug ADME
+t050	Drug ADME
+t051	Cell Cycle
+t052	Cell Cycle
+t053	Cell Cycle
+t054	Cell Cycle
+t055	Cell Cycle
+t056	Cell Cycle
+t057	Cell Cycle
+t058	Cell Cycle
+t059	Cell Cycle
+t060	Cell Cycle
+t061	Signal Transduction
+t062	Signal Transduction
+t063	Signal Transduction
+t064	Signal Transduction
+t065	Signal Transduction
+t066	Signal Transduction
+t067	Signal Transduction
+t068	Signal Transduction
+t069	Signal Transduction
+t070	Signal Transduction
+t071	Autophagy
+t072	Autophagy
+t073	Autophagy
+t074	Autophagy
+t075	Autophagy
+t076	Autophagy
+t077	Autophagy
+t078	Autophagy
+t079	Autophagy
+t080	Autophagy
+t081	Metabolism
+t082	Metabolism
+t083	Metabolism
+t084	Metabolism
+t085	Metabolism
+t086	Metabolism
+t087	Metabolism
+t088	Metabolism
+t089	Metabolism
+t090	Metabolism
+t091	Metabolism
+t092	Metabolism
+t093	Metabolism
+t094	Metabolism
+t095	Metabolism
+t096	Metabolism
+t097	Metabolism
+t098	Metabolism
+t099	Metabolism
+t100	Metabolism
+t101	Metabolism
+t102	Metabolism
+t103	Metabolism
+t104	Metabolism
+t105	Metabolism
+t106	Metabolism
+t107	Metabolism
+t108	Metabolism
+t109	Metabolism
+t110	Metabolism
+t111	Metabolism
+t112	Metabolism
+t113	Metabolism
+t114	Metabolism
+t115	Metabolism
+t116	Metabolism
+t117	Metabolism
+t118	Metabolism
+t119	Metabolism
+t120	Metabolism
+t121	Metabolism
+t122	Metabolism
+t123	Metabolism
+t124	Metabolism
+t125	Metabolism
+t126	Metabolism
+t127	Metabolism
+t128	Metabolism
+t129	Metabolism
+t130	Metabolism
+t131	Metabolism
+t132	Metabolism
+t133	Metabolism
+t134	Metabolism
+t135	Metabolism
+t136	Metabolism
+t137	Metabolism
+t138	Metabolism
+t139	Metabolism
+t140	Metabolism
+t141	Metabolism
+t142	Metabolism
+t143	Metabolism
+t144	Metabolism
+t145	Metabolism
+t146	Metabolism
+t147	Metabolism
+t148	Metabolism
+t149	Metabolism
+t150	Metabolism
+t151	Metabolism
+t152	Metabolism
+t153	Metabolism
+t154	Metabolism
+t155	Metabolism
+t156	Metabolism
+t157	Metabolism
+t158	Metabolism
+t159	Metabolism
+t160	Metabolism
+t161	Metabolism
+t162	Metabolism
+t163	Metabolism
+t164	Metabolism
+t165	Metabolism
+t166	Metabolism
+t167	Metabolism
+t168	Metabolism
+t169	Metabolism
+t170	Metabolism
+t171	Metabolism
+t172	Metabolism
+t173	Metabolism
+t174	Metabolism
+t175	Metabolism
+t176	Metabolism
+t177	Metabolism
+t178	Metabolism
+t179	Metabolism
+t180	Metabolism
+t181	Metabolism
+t182	Metabolism
+t183	Metabolism
+t184	Metabolism
+t185	Metabolism
+t186	Metabolism
+t187	Metabolism
+t188	Metabolism
+t189	Metabolism
+t190	Metabolism
+t191	Metabolism
+t192	Metabolism
+t193	Metabolism
+t194	Metabolism
+t195	Metabolism
+t196	Metabolism
+t197	Metabolism
+t198	Metabolism
+t199	Metabolism
+t200	Metabolism
+t201	Metabolism
+t202	Metabolism
+t203	Metabolism
+t204	Metabolism
+t205	Metabolism
+t206	Metabolism
+t207	Metabolism
+t208	Metabolism
+t209	Metabolism
+t210	Metabolism
+t211	Metabolism
+t212	Metabolism
+t213	Metabolism
+t214	Metabolism
+t215	Metabolism
+t216	Metabolism
+t217	Metabolism
+t218	Metabolism
+t219	Metabolism
+t220	Metabolism
+t221	Metabolism
+t222	Metabolism
+t223	Metabolism
+t224	Metabolism
+t225	Metabolism
+t226	Metabolism
+t227	Metabolism
+t228	Metabolism
+t229	Metabolism
+t230	Metabolism
+t231	Metabolism
+t232	Metabolism
+t233	Metabolism
+t234	Metabolism
+t235	Metabolism
+t236	Metabolism
+t237	Metabolism
+t238	Metabolism
+t239	Metabolism
+t240	Metabolism
+t241	Metabolism
+t242	Metabolism
+t243	Metabolism
+t244	Metabolism
+t245	Metabolism
+t246	Metabolism
+t247	Metabolism
+t248	Metabolism
+t249	Metabolism
+t250	Metabolism
+t251	Metabolism
+t252	Metabolism
+t253	Metabolism
+t254	Metabolism
+t255	Metabolism
+t256	Metabolism
+t257	Metabolism
+t258	Metabolism
+t259	Metabolism
+t260	Metabolism
+t261	Metabolism
+t262	Metabolism
+t263	Metabolism
+t264	Metabolism
+t265	Metabolism
+t266	Metabolism
+t267	Metabolism
+t268	Metabolism
+t269	Metabolism
+t270	Metabolism
+t271	Metabolism
+t272	Metabolism
+t273	Metabolism
+t274	Metabolism
+t275	Metabolism
+t276	Metabolism
+t277	Metabolism
+t278	Metabolism
+t279	Metabolism
+t280	Metabolism

@@ -3,12 +3,14 @@
 ## Changes in the next release (richR 0.2.1)
 
 ### Enrichment engine
-* richStudio now runs on richR 0.2.1 and needs R 4.6 or newer. The same input gives the same enrichment table as before (terms, order, p-values and gene lists); richR's new significance defaults are not adopted.
+* richStudio now runs on richR 0.2.1 and needs R 4.6 or newer. richR's new significance defaults are not adopted: in the comparisons made, the same input gave the same enrichment table as before (terms, order, p-values and gene lists).
+* Compared: GO biological process, KEGG and Reactome for human, rat and mouse with gene symbols, using demonstration and test gene lists and a custom human background, plus synthetic test cases. Not compared: GO cellular component and molecular function, other gene identifier types and other species.
 * Annotation cache entries are rebuilt once, and saved results record richR 0.2.1 as the engine version.
 * The network figure now draws an uploaded table with missing `Pvalue` values from the remaining rows instead of stopping.
 
 ### Renamed KEGG pathways
 * richR 0.2.1 ships newer KEGG names: some pathways have a new `Term`, `Level2` or `Level3` label. Numbers and pathway ids are unchanged.
+* A pathway that is new to richR's bundled KEGG table now shows its name as `Term` where its bare id was shown before.
 * This matters when an old (saved before this release) and a new KEGG result are combined and a renamed pathway is in both:
     * in a heatmap the pathway appears twice;
     * in Hierarchical and DAVID-style clustering it counts as two terms, which can change the clusters;

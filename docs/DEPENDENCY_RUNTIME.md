@@ -33,9 +33,9 @@ The hashes above identify these exact downloads; they do not apply interchangeab
 The richR 0.2.1 release asset is 3,743,210 bytes. Verify each download's SHA256 before installation. The richR release asset is an R-built source tarball and can be passed directly to R CMD INSTALL:
 
 ```bash
-R_LIBS_USER=/tmp/richstudio-dependency-adoption-v015-lib-20261020:/tmp/richstudio-dependency-adoption-lib-20261020:/home/juhur/R/x86_64-pc-linux-gnu-library/4.6 \
+R_LIBS_USER=/path/to/task-library:/path/to/dependency-library \
 RENV_CONFIG_AUTOLOADER_ENABLED=FALSE \
-R CMD INSTALL --library=/tmp/richstudio-dependency-adoption-v015-lib-20261020 /absolute/path/to/verified-source.tar.gz
+R CMD INSTALL --library=/path/to/task-library /absolute/path/to/verified-source.tar.gz
 ```
 
 For the two GitHub commit archives, extract each into its own temporary directory and pass the extracted package-root directory (the directory containing DESCRIPTION) to the same `R CMD INSTALL --library=...` command. Do not treat a GitHub repository archive as interchangeable with an R-built source package. Archive download, extraction and identity checking must finish before installation.

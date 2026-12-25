@@ -1,7 +1,7 @@
 ---
 id: "SPEC-WS-015"
 title: "Result-preserving adoption of richR 0.2.1"
-version: "0.2.3"
+version: "0.2.4"
 status: draft
 created: "2026-12-24"
 updated: "2026-12-24"
@@ -82,7 +82,7 @@ Lead defaults of 2026-12-24. The owner can override any row at kickoff.
 | (b) Join rows that share an `Annot` | The run works and the pathway is one term. | Changes the scientific merge for every engine and every input with a repeated `Annot`. `merge_genesets` alone is not enough: richCluster joins the separate inputs by `Term` itself, so those would need changing too. Needs its own goldens and a rule for which label to show. SPEC-WS-010 OD-6 suggests a separate SPEC for this. |
 | (c) Leave the R error | The run stops with a raw R message about duplicate row names. | No code. The user cannot tell what is wrong or what to do. |
 
-**Files and SPEC-WS-010.** Option (a) edits only `R/rr_cluster.R`, inside `cluster_rich_r`. SPEC-WS-010 (v0.2.0, `be4bcfe`) edits the same file in its M2 only, in other places: the filter in `cluster_hierarchical` (481-494) and `get_clustering_methods` (844-911). Its M1 and M3 do not touch the file. The regions do not overlap, but its statement "No shared file" with this leaf is then no longer true. Whichever leaf merges second takes in the first and reruns its clustering tests. Option (b) edits `merge_genesets` and the engine inputs, which are closer to the SPEC-WS-010 work.
+**Files and SPEC-WS-010.** `R/rr_cluster.R` is shared with SPEC-WS-010, which lists the same regions (read at its v0.3.0, `024186e`). This leaf, M1, option (a): `cluster_rich_r` (370-385) only. SPEC-WS-010, M2: the filter in `cluster_hierarchical` (481-498) and `get_clustering_methods` (844-911). The regions do not overlap. Either leaf may merge first; the second one takes in the first and reruns the clustering tests of both. If the owner picks option (b), the merge itself changes, so OD-6, the card counts and AC-001a of SPEC-WS-010 are revised before its M2 starts.
 
 ### Accepted visible differences
 
@@ -310,6 +310,7 @@ The order is: host checks on the branch commit, then `main` to that same commit,
 
 ## HISTORY
 
+- 2026-12-24 (v0.2.4): Coordination note under OD-8 aligned with SPEC-WS-010 v0.3.0 (shared file, regions, merge order, effect of option (b)). No requirement or criterion changed.
 - 2026-12-24 (v0.2.3): Legacy Kappa failure on renamed KEGG labels (found by the SPEC-WS-010 plan audit, confirmed in source): B13, OD-8 and REQ-018 added; D1, REQ-016, AC-002, AC-017 and OI-2 corrected to state the effect per clustering engine.
 - 2026-12-24 (v0.2.2): GitHub CI removed as a gate, following the standing owner decision; the local gate (R suite from a clean export, plus the browser gate) replaces it in AC-001, AC-010, AC-012, the M2 start condition and rollout step 1.
 - 2026-12-24 (v0.2.1): Revision after plan-audit iteration 2 (PASS-WITH-DEBT 0.88, N1-N6) and the lead addition N7. All seven are addressed; no requirement or scenario id added.

@@ -375,6 +375,22 @@ cluster_rich_r <- function(merged_gs, params, gs_names) {
   overlap <- params$overlap %||% 0.5
   min_size <- params$minSize %||% 2
 
+  # richCluster names rows by Annot, so a repeated key stops it with a raw R error.
+  # Old and new KEGG results with a renamed pathway repeat one. The job panel shows
+  # only the first line (at most 300 characters), so the advice comes first.
+  keys <- as.character(merged_gs$Annot)
+  repeated <- unique(keys[!is.na(keys) & duplicated(keys)])
+  if (length(repeated)) {
+    named <- vapply(utils::head(repeated, 2L), function(key) {
+      labels <- unique(as.character(merged_gs$Term[which(keys == key)]))
+      sprintf("%s (%s)", key, paste(gsub("[[:cntrl:]]", " ", labels), collapse = " / "))
+    }, character(1))
+    stop("Run the older gene list again on the current version. Repeated pathway: ",
+         paste(named, collapse = ", "),
+         if (length(repeated) > 2L) sprintf(" and %d others", length(repeated) - 2L),
+         call. = FALSE)
+  }
+
   # Perform clustering using richR
   clustered_gs <- richR::richCluster(
     x = merged_gs,

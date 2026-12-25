@@ -103,7 +103,8 @@ measure_render <- function(output) {
     Pvalue = seq(0.0001, 0.01, length.out = nodes),
     Padj = seq(0.0002, 0.02, length.out = nodes))
   richStudio:::workspace_check_resources(list(graph_nodes = nodes, graph_edges = nrow(edges)), policy)
-  plot <- richR::ggnetwork(input, gene = genes, top = nodes, weightcut = 0)
+  # Every input Pvalue is below 0.05, so padj = NULL draws all of the ring terms.
+  plot <- richR::ggnetwork(input, gene = genes, top = nodes, weightcut = 0, padj = NULL)
   built <- ggplot2::ggplot_build(plot)
   layers <- lapply(seq_along(plot$layers), function(i) {
     list(geometry = class(plot$layers[[i]]$geom)[[1]], rows = nrow(built$data[[i]]))

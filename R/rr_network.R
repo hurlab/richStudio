@@ -23,7 +23,14 @@ rr_network <- function(rr, deg = NULL) {
     deg <- trimws(unlist(strsplit(as.character(rr$GeneID), ",", fixed = TRUE)))
     deg <- unique(deg[!is.na(deg) & nzchar(deg)])
   }
-  net <- ggnetwork(object = rr, gene = deg)
+  # Terms are drawn by raw Pvalue below 0.05 alone (the richR 0.1.6 rule). With
+  # padj = NULL richR 0.2.x also keeps a value of exactly 0.05, so those rows are
+  # removed here; a missing Pvalue is left for richR to drop.
+  drawn <- rr
+  if (is.data.frame(rr) && "Pvalue" %in% names(rr)) {
+    drawn <- rr[is.na(rr$Pvalue) | rr$Pvalue < 0.05, , drop = FALSE]
+  }
+  net <- ggnetwork(object = drawn, gene = deg, padj = NULL)
   rr_network_legible(net, rr)
 }
 

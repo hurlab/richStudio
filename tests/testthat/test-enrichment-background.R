@@ -285,14 +285,19 @@ test_that("the self-check matches the oracle's raw and BH p-values on the defaul
   }
 })
 
-test_that("the default route is unchanged: shiny_enrich without a universe equals the bare richR call", {
+test_that("the default route is unchanged: shiny_enrich without a universe equals the preserving richR call", {
   suppressPackageStartupMessages(library(richR))
   fx <- eb_app_fixture()
   via_app <- suppressMessages(richStudio:::shiny_enrich(
     data.frame(gene = fx$query), "gene", "custom", "Reactome", "SYMBOL", "BP",
     annotation_builder = eb_app_builder(fx)))
-  direct <- suppressMessages(richR::enrich(x = fx$query, object = eb_app_builder(fx)("custom", "SYMBOL", "Reactome")))
-  expect_identical(via_app@result, direct@result)
+  direct <- suppressMessages(richR::enrich(x = fx$query, object = eb_app_builder(fx)("custom", "SYMBOL", "Reactome"),
+    pvalue = 0.05, padj = NULL, minGSSize = 1, maxGSSize = .Machine$integer.max))@result
+  # The richR 0.1.6 rule, written out here so the app's helper is checked independently.
+  direct <- direct[which(direct$Pvalue < 0.05 & direct$Annotated <= 500 &
+    ((direct$Significant >= 2 & direct$Annotated >= 10) | direct$RichFactor == 1)), , drop = FALSE]
+  expect_gt(nrow(direct), 0L)
+  expect_identical(via_app@result, direct)
 })
 
 # ---- enrichment tab ------------------------------------------------------------

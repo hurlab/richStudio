@@ -2,7 +2,7 @@
 id: "SPEC-WS-015"
 title: "Result-preserving adoption of richR 0.2.1"
 version: "0.2.4"
-status: draft
+status: in-progress
 created: "2026-12-24"
 updated: "2026-12-24"
 author: "workspace planning team"

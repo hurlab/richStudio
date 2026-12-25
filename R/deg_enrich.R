@@ -37,6 +37,44 @@ query_gene_ids <- function(x, header) {
   ids[!review_is_blank(ids)]
 }
 
+# The one place for the app's significance and term-size rule (SPEC-WS-015).
+# richR 0.2.x defaults to both cutoffs and drops small terms before adjustment, so
+# the call asks for every overlapping term with a raw p-value and the rows are
+# filtered here. The constants (0.05, 500, 10 and 2) reproduce richR 0.1.6. Only
+# `@result` is filtered; the other slots stay as richR returned them.
+richstudio_enrich_preserving <- function(x, anntype, annot_data, ontology, universe) {
+  no_size_limit <- .Machine$integer.max
+  enriched <- if (anntype == "GO") {
+    richR::richGO(x = x, godata = annot_data, ontology = ontology, universe = universe,
+                  pvalue = 0.05, padj = NULL, minGSSize = 1, maxGSSize = no_size_limit)
+  } else if (anntype == "KEGG") {
+    richR::richKEGG(x = x, kodata = annot_data, ontology = ontology, universe = universe,
+                    pvalue = 0.05, padj = NULL, minGSSize = 1, maxGSSize = no_size_limit)
+  } else {
+    richR::enrich(x = x, object = annot_data, universe = universe,
+                  pvalue = 0.05, padj = NULL, minGSSize = 1, maxGSSize = no_size_limit)
+  }
+  terms <- enriched@result
+  keep <- terms$Pvalue < 0.05 & terms$Annotated <= 500 &
+    ((terms$Significant >= 2 & terms$Annotated >= 10) | terms$RichFactor == 1)
+  enriched@result <- terms[which(keep), , drop = FALSE]
+  enriched
+}
+
+# richR 0.1.6 built Reactome annotation as gene and pathway name only, so its results
+# were keyed by name. richR 0.2.x adds the R-HSA identifier as a term column and keys
+# by it; dropping that column here keeps name keys. The cache is not touched.
+richstudio_reactome_name_keys <- function(annot_data) {
+  frame <- if (inherits(annot_data, "Annot")) annot_data@annot else annot_data
+  if (!is.data.frame(frame) || !all(c("GeneID", "Term", "Annot") %in% names(frame))) {
+    return(annot_data)
+  }
+  keyed <- frame[, c("GeneID", "Annot"), drop = FALSE]
+  if (!inherits(annot_data, "Annot")) return(keyed)
+  annot_data@annot <- keyed
+  annot_data
+}
+
 # x: deg to analyze
 # header: name of vector in question
 # universe: NULL for the annotation universe, or an explicit character vector forwarded
@@ -53,13 +91,10 @@ shiny_enrich <- function(x, header, species, anntype, keytype, ontology,
     anntype = anntype
   )
 
-  if (anntype == "GO") {
-    return(richR::richGO(x=x, godata=annot_data, ontology=ontology, universe=universe))
-  } else if (anntype == "KEGG") {
-    return(richR::richKEGG(x=x, kodata=annot_data, ontology=ontology, universe=universe))
-  } else {
-    return(richR::enrich(x=x, object=annot_data, universe=universe))
+  if (anntype == "Reactome") {
+    annot_data <- richstudio_reactome_name_keys(annot_data)
   }
+  richstudio_enrich_preserving(x, anntype, annot_data, ontology, universe)
 }
 
 # Run the app's enrichment worker synchronously so its input and result handling

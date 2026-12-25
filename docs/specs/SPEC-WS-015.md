@@ -1,7 +1,7 @@
 ---
 id: "SPEC-WS-015"
 title: "Result-preserving adoption of richR 0.2.1"
-version: "0.1.0"
+version: "0.2.0"
 status: draft
 created: "2026-12-24"
 updated: "2026-12-24"
@@ -18,13 +18,15 @@ tags: "dependency, enrichment, reproducibility, deployment"
 
 Planning-only draft (Tier M; this single leaf document carries the requirements, plan and acceptance contract, as in [SPEC-WS-014](SPEC-WS-014.md)). No implementation or test completion is claimed. Related: SPEC-WS-014 (annotation library, cache, host preflight), [SPEC-WS-005](SPEC-WS-005.md) (background record), [SPEC-WS-013](SPEC-WS-013.md) (figure goldens).
 
+**Revision note (v0.2.0, 2026-12-24).** Resolves plan-audit iteration 1 (FAIL 0.74, S1-S21; `/home/juhur/.moai/reports/richStudio/SPEC-WS-015/plan-audit-iter1.md`). Main changes: the Reactome golden is captured from the frame shape 0.1.6 really used; column names and `Term` are compared; the baseline order is enforced by file identity, a recorded commit and a no-squash merge; the host check covers annotation membership; every accepted difference has a scenario; the `renv.lock` header stays historical; `deploy-dependency-update.sh` is left untouched and documented as unusable. REQ-016, REQ-017 and AC-016 to AC-021 are added; existing ids keep their numbers.
+
 **Id convention.** Requirement and scenario ids appear in short form (`REQ-004`, `AC-004`); the full form in other documents is `REQ-WS-015-004` and `AC-WS-015-004`. File and line references are to `origin/main` `ad9bce2`.
 
 ## Problem and observable outcome
 
 richStudio pins richR 0.1.6. richR 0.2.1 is released, but it changes the default significance rule and the set of terms over which p-values are adjusted. Moving the pin alone would silently change user results: on the mouse demo lists, one GO run drops from 112 rows to 0 and another from 1881 to 1197. Restoring the old cutoffs by argument is not enough, because adjusted p-values still shift.
 
-After this leaf, richStudio runs on richR 0.2.1 and only that line, and the same input gives the same enrichment table as on 0.1.6: rows, row order, numeric columns, gene strings and term keys. The few visible differences are named in this document and tested as such.
+After this leaf, richStudio runs on richR 0.2.1 and only that line, and the same input gives the same enrichment table as on 0.1.6: columns, rows, row order, numbers, gene strings and term keys. The known visible differences are named in this document, and each has an acceptance scenario. The equality is shown for the synthetic goldens and for the real-data combinations measured on the host; the combinations not measured are listed under OI-7.
 
 ## Measured baseline
 
@@ -43,14 +45,14 @@ Evidence files (outside the repository, on the lead's machine):
 | B4 | One KEGG row of 45 differs in label text: `04145` `Term` "Phagosome" -> "Phagocytosis", and the same row's `Level3`. | [MEASURED] result tables |
 | B5 | Small terms matter: 13, 2 and 115 of the reported GO rows have fewer than 10 annotated genes (fully rich terms). 0.2.1 excludes them before adjustment; 0.1.6 kept them. | [MEASURED] result tables |
 | B6 | **(source read)** Why: 0.1.6 adjusts over every overlapping term and then filters by size; 0.2.1 filters by size first. The default `padj` moved from `NULL` to `0.05`, "raw or adjusted" became "raw and adjusted", and `<` became `<=`. `minSize = 2`, `maxSize = 500` and `keepRich = TRUE` are unchanged defaults on the three methods the app calls. | [IMPACT]; richR `R/utils.R`, `R/richGO.R`, `R/richKEGG.R`, `R/enrich.R` at both tags |
-| B7 | **(source read)** Reactome annotation: 0.1.6 returns `GeneID, Annot` (name); 0.2.1 returns `GeneID, Term` (R-HSA style id), `Annot` (name). In 0.2.1 pathways sharing a name are separate gene sets; NEWS gives 2845 human pathways versus 2836 gene sets in 0.1.x. | [IMPACT]; richR `R/makeAnnot.R` |
-| B8 | **(source read)** `ggnetwork` in 0.2.1 also defaults to `padj = 0.05`, and with `padj = NULL` keeps `Pvalue <= 0.05` where 0.1.6 kept `Pvalue < 0.05`. App-computed tables never hold exactly 0.05, but uploaded tables can. | richR `R/ggnetwork.R` at both tags |
+| B7 | **(source read)** Reactome annotation: 0.1.6 `buildAnnot` returns `GeneID, Annot` (name); 0.2.1 returns `GeneID, Term` (R-HSA style id), `Annot` (name). Given a three-column frame, 0.1.6 would key by the second column, the id, so only the two-column shape represents 0.1.6 behaviour. In 0.2.1 pathways sharing a name are separate gene sets; NEWS gives 2845 human pathways versus 2836 gene sets in 0.1.x (18 pathways share 9 names). | [IMPACT]; richR `R/makeAnnot.R`, `R/utils.R` |
+| B8 | **(source read)** `ggnetwork` in 0.2.1 also defaults to `padj = 0.05`, and with `padj = NULL` keeps `Pvalue <= 0.05` where 0.1.6 kept `Pvalue < 0.05`. App-computed tables never hold exactly 0.05, but uploaded tables can. A missing `Pvalue` is dropped by 0.2.1 at any cutoff; in 0.1.6 it became an all-`NA` row, which appears to stop the figure with a row-name error. Both versions keep at most 50 terms and draw only terms that share genes. | richR `R/ggnetwork.R` at both tags |
 | B9 | **(source read)** App call sites: `R/deg_enrich.R:57` (`richGO`), `:59` (`richKEGG`), `:61` (`enrich`); `R/rr_network.R:26` and `scripts/measure-workspace-resources.R:106` (`ggnetwork`). The self-check at `R/enrichment_background.R:85-87` already states its cutoffs. The app reads only `@result` and `enrichmentInfo()` from an enrichment object. | re-read at `ad9bce2` |
 | B10 | richR 0.2.1 declares `Depends: R (>= 4.6)` and adds `digest` and `jsonlite` to Imports (richStudio already imports both, and `renv.lock` has both). CI uses R 4.6.1 (`workspace-quality.yml:47`); the host runs R 4.6.2 with Bioconductor 3.23. | [IMPACT]; SPEC-WS-014 B1 |
 | B11 | Identity: v0.2.1 is commit `1f10a29646e546047634de4426dedfcbfa9982b7`; the archive `richR_0.2.1.tar.gz` used in the host run has sha256 `69342d3f790e4e9c58ddc6cf7432c9094394791741326f6f1022b63fef11ddab`. | `git rev-parse`; [MEASURED] `status.log` |
-| B12 | **(source read)** Saved results join new ones by text: `R/rr_hmap.R:171` merges by `Annot` and `Term`, `R/rr_cluster.R:176` merges by `Term`. | re-read at `ad9bce2` |
+| B12 | **(source read)** Saved results join new ones by text: `add_custom_gs` (`R/rr_hmap.R:54`) and `add_topterm_gs` (`:171`) merge by `Annot` and `Term`; `merge_genesets` (`R/rr_cluster.R:176`) merges by `Term` alone. | re-read at `ad9bce2` |
 
-**Not measured, therefore not assumed:** human and every other non-mouse species; human Reactome (B7); a custom background through the preserving call; network figure output on 0.2.1; which existing tests fail after the pin moves. REQ-005, REQ-006, REQ-013 and REQ-014 close these.
+**Not measured, therefore not assumed:** every species except mouse; GO CC and MF; gene ID types other than SYMBOL; a custom background through the preserving call; network figures on 0.2.1; the small-term clause on real KEGG and Reactome rows (no such row in the sample); which existing tests fail after the pin moves. M1 covers the custom background, network and small-term clause with synthetic goldens. M2 measures human, rat and mouse with SYMBOL and GO BP only. The rest stays unmeasured and is disclosed in OI-7.
 
 ## Recorded decisions
 
@@ -60,27 +62,29 @@ Lead defaults of 2026-12-24. The owner can override any row at kickoff.
 |---|---|---|
 | OD-1 | Result-preserving adoption. For the same input, results equal the 0.1.6 results (rows, order, numeric columns, keys). The new significance defaults and `Padj` family are not adopted. | Lead default, owner-overridable |
 | OD-2 | One supported richR line: floor `richR (>= 0.2.1)`, pin per B11. No dual-version code paths. | Lead default, owner-overridable |
-| OD-3 | Baseline first: goldens produced on 0.1.6 land in their own commit before any pin or code change, so the commit graph shows the order. | Lead default, owner-overridable |
-| OD-4 | Accepted visible differences are listed (next section) and tested, not hidden. The R floor rises: `DESCRIPTION` `R (>= 4.0.0)` -> `R (>= 4.6.0)`; `renv.lock` header R `4.5.2` -> `4.6.1` and Bioconductor `3.22` -> `3.23`, the versions CI runs. Other lock records are not refreshed, and no `renv::restore()` is claimed (see OI-4). | Lead default, owner-overridable; the version values are this SPEC's proposal |
+| OD-3 | Baseline first: goldens produced on 0.1.6 land in their own commit before any pin or code change. The branch is merged by fast-forward or merge commit, never by squash or rebase, so the commit graph keeps the order. | Lead default, owner-overridable |
+| OD-4 | Accepted visible differences are listed (next section), and each has a scenario. The R floor rises: `DESCRIPTION` `R (>= 4.0.0)` -> `R (>= 4.6.0)`. The `renv.lock` header (R 4.5.2, Bioconductor 3.22, five 3.22 repository URLs) stays as it is: the Bioconductor package records are 3.22 records, so a 3.23 header would contradict them. Only the richR record changes (OI-4). | Lead default, owner-overridable. **Owner confirmation needed at kickoff for D1** (one pathway shown as two rows). |
 | OD-5 | Reactome keeps name keys. The adapter runs in the enrichment route and is never written into the annotation cache. | Lead default, owner-overridable |
 | OD-6 | Both `ggnetwork` call sites pass `padj = NULL`. REQ-006 adds the strict `Pvalue < 0.05` boundary in the app, because `padj = NULL` alone does not restore it (B8). | Lead default, owner-overridable; the boundary is added by this SPEC |
+| OD-7 | `scripts/deploy-dependency-update.sh` is not bumped. It is left untouched and documented as unusable on R 4.6; its own check at line 202 already refuses any R other than 4.5.2. This is the smaller change: one documentation note, no script edit. | Lead decision |
 
 ### Accepted visible differences
 
-| # | Difference | Effect on users |
-|---|---|---|
-| D1 | KEGG label text (`Term`, `Level3`, `Level2`) follows richR's refreshed names. NEWS counts 12 renamed pathways, 11 changed `Level3` values and 1 changed `Level2` value. | A renamed pathway shows its new name. Because of B12, that pathway appears as **two rows** when a saved pre-adoption KEGG result is combined with a new one in a heatmap or clustering. Numbers do not change. |
-| D2 | Annotation cache entries are rebuilt once: the key contains the richR version (`R/annotation_cache.R:82`). | None after the deploy, which pre-warms the five pre-installed species. The first run of another species builds its annotation again. |
-| D3 | The recorded engine version in result provenance and saved projects reads 0.2.1. | Intended. |
-| D4 | R below 4.6 is no longer supported. | Local installs need R 4.6; CI and the host already have it. |
+| # | Difference | Effect on users | Scenario |
+|---|---|---|---|
+| D1 | KEGG label text (`Term`, `Level3`, `Level2`) follows richR's refreshed names: 12 pathways renamed, 11 `Level3` values and 1 `Level2` value changed. A pathway new to the bundled table (21 added) shows its name instead of its bare id, and one missing from the table (including `03269`, removed) shows the annotation's own label instead of its id. | The new label is shown. Because of B12, a pathway whose label changed appears as **two rows** when a saved pre-adoption KEGG result is combined with a new one in a heatmap or clustering. Numbers do not change. | AC-011, AC-017 |
+| D2 | Annotation cache entries are rebuilt once: the key contains the richR version (`R/annotation_cache.R:82`). | None after the deploy, which pre-warms the five pre-installed species. The first run of another species builds its annotation again. | AC-018 |
+| D3 | The recorded engine version in result provenance and saved projects reads 0.2.1. | Intended. | AC-018 |
+| D4 | R below 4.6 is no longer supported. | Local installs need R 4.6; CI and the host already have it. | AC-009 |
+| D5 | Network figure for an uploaded table with missing `Pvalue` values. 0.2.1 drops those rows at any cutoff, so 0.1.6 behaviour cannot be reproduced through `ggnetwork`. | The figure is drawn from the remaining rows. By source reading 0.1.6 failed on such a table; M0 records what it really does. | AC-019 |
 
 ## Design
 
 **One place for the old rule.** One internal helper in `R/deg_enrich.R` owns the preserving arguments and the row filter of B3. All three calls in `shiny_enrich` go through it. It returns the richR object with `@result` filtered, so `enrichment_background_record()` keeps working. A comment states that other slots stay as richR returned them, and that the constants (0.05, 500, 10, 2) reproduce richR 0.1.6.
 
-**Reactome adapter.** In `shiny_enrich`, when `anntype` is Reactome and the annotation has all of `GeneID`, `Term` and `Annot`, only `GeneID` and `Annot` are passed on. An annotation without a separate label column (existing fixtures) passes unchanged. The cache keeps what `buildAnnot` returned.
+**Reactome adapter.** In `shiny_enrich`, when `anntype` is Reactome and the annotation has all of `GeneID`, `Term` and `Annot`, the annotation data is reduced to `GeneID` and `Annot` before the call. For an `Annot` object this replaces its `@annot` slot and keeps the object, so species, key type and provenance survive; the host measurement of B3 used the plain data-frame form, so the goldens and AC-013 cover the object form. An annotation without a separate label column (existing fixtures) passes unchanged. The cache keeps what `buildAnnot` returned.
 
-**Network.** `rr_network()` keeps only rows with a non-missing `Pvalue < 0.05` before calling `ggnetwork(..., padj = NULL)`. The gene list is still derived from the full table, as today.
+**Network.** `rr_network()` removes rows with `Pvalue >= 0.05` before calling `ggnetwork(..., padj = NULL)`; rows with a missing `Pvalue` are then dropped by richR itself (D5). The gene list is still derived from the full table, as today.
 
 ### Pin and version sites
 
@@ -89,30 +93,30 @@ All verified at `ad9bce2`.
 | File | Lines | Change |
 |---|---|---|
 | `DESCRIPTION` | 25, 33, 76 | R floor, richR floor, Remotes commit |
-| `renv.lock` | 3, 32, 6209-6266 | header versions; richR record regenerated from the 0.2.1 `DESCRIPTION` (version, title, `Depends`, `Imports` with `digest` and `jsonlite`, no `LazyData`, `RemoteRef`, `RemoteSha`) |
+| `renv.lock` | 6209-6266 | richR record only, regenerated from the 0.2.1 `DESCRIPTION` (version, title, `Depends`, `Imports` with `digest` and `jsonlite`, no `LazyData`, `RemoteRef`, `RemoteSha`); the header at 1-33 is unchanged |
 | `inst/application/app.R` | 83, 88, 89, 92 | minimum version, message text, two install commands |
 | `R/home_tab.R` | 231 | "richR (0.1.5+)" -> "richR (0.2.1+)" |
 | `.github/workflows/workspace-quality.yml` | 82 | archive URL and sha256 |
 | `scripts/build-dev-rlib.sh` | 13, 14 | archive URL and sha256 |
 | `scripts/deploy-r46-release.sh` | 30, 31, 278, 281, 286, 330, 347 | URL, sha256, four file names, expected version |
-| `scripts/deploy-dependency-update.sh` | 17, 18, 276, 303, 384, 425 | URL, sha256, file name, three expected versions (see OI-3) |
-| `docs/DEPENDENCY_RUNTIME.md` | 3, 9, 49 | current pin, identity table, dev library text (line 49 still says 0.1.5) |
+| `docs/DEPENDENCY_RUNTIME.md` | 3, 9, 13, 29, 33, 49 | current pin, identity table, historical-lock note (OI-4), download URL and asset size (29, 33) and dev library text (49), which still say 0.1.5 |
+| `docs/DEPENDENCY_DEPLOYMENT.md` | top of file | note of OD-7: the script is unusable on R 4.6; use `scripts/deploy-r46-release.sh` |
 | `DEPLOYMENT.md`, `.lintr` | 13; 15 | R floor text |
 | `tests/testthat/test-baseline-native-coverage.R` | 5 | version string |
 | `tests/testthat/test-dependency-integration.R` | 131, 132, 178, 180, 184, 202, 203, 268, 290, 291; 294, 302, 305, 307 | version strings; the synthetic "wrong version" moves from `0.1.7` to a version above the new floor (`0.2.2`), otherwise the package loader rejects it before the identity check runs |
 | `tests/testthat/test-workspace-navigation.R` | 212 | UI text |
 
-Left alone on purpose: `test-annotation-packages.R:461` and `test-project-manifest.R:18,65,112,365` hold version strings of saved older records; `docs/DEPENDENCY_DEPLOYMENT.md:9` and dated reports describe past work.
+Left alone on purpose: `scripts/deploy-dependency-update.sh` (OD-7); `test-annotation-packages.R:461` and `test-project-manifest.R:18,65,112,365` hold version strings of saved older records; `docs/DEPENDENCY_DEPLOYMENT.md:9` and dated reports describe past work.
 
 ## Milestones
 
 | Milestone | Priority | Scope | Files | Acceptance |
 |---|---|---|---|---|
-| M0 Goldens on 0.1.6 | High | Synthetic annotation fixtures, golden tables and network values, and the test that reproduces them on 0.1.6. Own commit; no change under `R/`, `inst/`, `scripts/` or any pin. | New: `tests/fixtures/richr-adoption/` (annotation frames, queries, goldens, README with the capture command), `tests/testthat/helper-richr-adoption.R`, `tests/testthat/test-richr-adoption.R` | AC-001, AC-002 |
-| M1 Pins, code and tests on 0.2.1 | High | Helper, adapter, network, every pin site, changed tests, host measurement script. | Every file in the pin table; `R/deg_enrich.R`, `R/rr_network.R`, `scripts/measure-workspace-resources.R`; `tests/testthat/test-enrichment-background.R` (288-296), `test-richr-adoption.R`, new `tests/fixtures/richr-adoption/accepted-label-changes.tsv`; new `scripts/measure-richr-adoption.R` | AC-003 .. AC-012 |
-| M2 Host preflight and deploy record | High | Preflight of the merged commit, 0.1.6-versus-candidate comparison on the host, record, then the owner's separate sudo deploy. | New: `docs/quality/ws015-deploy-record.md`; `PROJECT_HANDOFF.md`, `PROJECT_LOG.md` | AC-013 .. AC-015 |
+| M0 Goldens on 0.1.6 | High | Synthetic annotation fixtures, golden tables and network values, the 0.1.6 behaviour for a missing `Pvalue` (D5), the comparison helper, and the test that reproduces the goldens on 0.1.6. Own commit; no change under `R/`, `inst/`, `scripts/`, `.github/` or any pin. **M0 commit: not yet created** (the lead writes its 40-character SHA here in a SPEC patch before M1 starts). | New: `tests/fixtures/richr-adoption/` (annotation frames, queries, goldens as TSV and JSON, README with the capture command), `tests/testthat/helper-richr-adoption.R`, `tests/testthat/test-richr-adoption.R` | AC-001, AC-002, AC-016 (a) |
+| M1 Pins, code and tests on 0.2.1 | High | Preserving helper, adapter, network, every pin site, changed tests, host comparison script. | Every file in the pin table; `R/deg_enrich.R`, `R/rr_network.R`, `scripts/measure-workspace-resources.R`; `NEWS.md`; `tests/testthat/test-enrichment-background.R` (288-296), `test-richr-adoption.R`, new `tests/fixtures/richr-adoption/accepted-label-changes.tsv`; new `scripts/measure-richr-adoption.R` | AC-003 .. AC-012, AC-016 (b), AC-017 .. AC-019, AC-021 |
+| M2 Host preflight and deploy record | High | Preflight of the merged commit, 0.1.6-versus-candidate comparison on the host, record, then the owner's separate sudo deploy. | New: `docs/quality/ws015-deploy-record.md`; `PROJECT_HANDOFF.md`, `PROJECT_LOG.md` | AC-013 .. AC-015, AC-016 (c), AC-020 |
 
-M1 starts after the M0 commit exists; M2 starts after M1 is merged with CI green. One implementer owns the leaf in its own worktree; the reviewer is someone else.
+M1 starts after the M0 commit exists and its SHA is recorded above; M2 starts after M1 is merged with CI green. One implementer owns the leaf in its own worktree; the reviewer is someone else. **Frozen after M0:** everything in `tests/fixtures/richr-adoption/` except `accepted-label-changes.tsv`, and `helper-richr-adoption.R`. The helper therefore supports the accepted-label file from the start and treats a missing file as empty.
 
 Local libraries: `~/.local/share/richStudio/rlib-r46-ci-richr016` (0.1.6) for M0 and `rlib-r46-ci-richr021` (0.2.1) for M1, selected with `RICHSTUDIO_DEV_RLIB`. The default `rlib-r46-ci` still holds 0.1.5 and must not be used for either.
 
@@ -120,26 +124,28 @@ Local libraries: `~/.local/share/richStudio/rlib-r46-ci-richr016` (0.1.6) for M0
 
 ### M0
 
-- **REQ-001** The M0 commit shall contain golden enrichment tables and network figure values produced on richR 0.1.6 through the app's own functions, and shall precede every commit that changes a richR pin or a richR call.
-- **REQ-002** The golden inputs shall cover, for each of GO, KEGG and Reactome, terms with fewer than 10 annotated genes (fully rich and not), terms with more than 500, a single-gene fully rich term, and rows whose `Padj` exceeds 0.05; one input shall use a custom background; and the Reactome input shall use real R-HSA identifiers and names, including two identifiers that share a name.
+- **REQ-001** The M0 commit shall contain golden enrichment tables and network figure values produced on richR 0.1.6 through the app's own functions, shall precede every commit that changes a richR pin or a richR call, and shall keep that position and its frozen files through the merge.
+- **REQ-002** The golden inputs shall cover, for each of GO, KEGG and Reactome, terms with fewer than 10 annotated genes (fully rich and not), terms with more than 500, a single-gene fully rich term, and rows whose `Padj` exceeds 0.05; one input shall use a custom background; and the Reactome input shall be stored as two frames from one source with real R-HSA identifiers and names, two identifiers sharing a name: the three-column frame `GeneID, Term, Annot` that 0.2.1 builds, and its `GeneID, Annot` projection, which is what 0.1.6 built and from which the golden shall be captured.
 
 ### M1
 
-- **REQ-003** When an enrichment runs, the enrichment route shall return the same rows, row order, numeric columns, `GeneID` strings and `Annot` keys as richR 0.1.6 returned for the same input, on GO, KEGG and Reactome.
+- **REQ-003** When an enrichment runs, the enrichment route shall return the same column names and order, rows, row order, numeric values, `GeneID` strings and `Annot` keys as richR 0.1.6 returned for the same input on GO, KEGG and Reactome, and the same `Term` text on GO and Reactome.
 - **REQ-004** The old significance and term-size rule shall be defined in exactly one internal helper, used by all three richR enrichment calls.
 - **REQ-005** When the user supplies a custom background, the enrichment route shall return the 0.1.6 table for that background and shall record the same background counts.
-- **REQ-006** When a network figure is drawn, the network function shall select terms by raw `Pvalue < 0.05` alone, excluding missing and exactly-0.05 values, and both `ggnetwork` call sites shall pass `padj = NULL`.
+- **REQ-006** When a network figure is drawn, the network function shall select terms by raw `Pvalue < 0.05` alone, excluding a value of exactly 0.05, and both `ggnetwork` call sites shall pass `padj = NULL`.
 - **REQ-007** When a Reactome annotation carries separate identifier and name columns, the enrichment route shall key results by pathway name, and the annotation cache shall store the annotation as richR built it.
 - **REQ-008** The project shall support one richR line: every site in the pin table shall name 0.2.1 with the identity of B11, and no code shall branch on the richR version to change results.
-- **REQ-009** The package metadata shall state `R (>= 4.6.0)` in `DESCRIPTION`, and R 4.6.1 and Bioconductor 3.23 in the `renv.lock` header.
+- **REQ-009** The package metadata shall state `R (>= 4.6.0)` in `DESCRIPTION` and the 0.2.1 richR record in `renv.lock`, and shall leave the `renv.lock` header unchanged.
 - **REQ-010** The deploy, CI and development-library scripts shall refuse a richR archive whose sha256 differs from the pinned value, and the deploy shall refuse a release whose installed richR is not 0.2.1.
 - **REQ-011** Where a KEGG label differs from the golden, the test suite shall accept it only when the pathway, column, old text and new text are listed in the accepted-label file.
 - **REQ-012** The existing test suite shall pass on richR 0.2.1 with no assertion removed or loosened, except the changes named in the pin table and the `shiny_enrich` contract test, which shall compare against the preserving call instead of a bare richR call.
+- **REQ-016** The test suite shall demonstrate each accepted difference D1, D2, D3 and D5 as described in this document, and the user-facing note for D1 shall be in `NEWS.md`.
+- **REQ-017** The deployment documentation shall state that `scripts/deploy-dependency-update.sh` cannot run on R 4.6 and shall name `scripts/deploy-r46-release.sh` instead; the script itself shall stay unchanged.
 
 ### M2
 
-- **REQ-013** Before the deploy, the host verification shall compare 0.1.6 with the candidate on the production host for human GO, KEGG and Reactome, plus one further non-mouse species and one custom-background run, all through the app's enrichment route.
-- **REQ-014** When the host comparison finds a difference other than an accepted difference, the verification shall exit non-zero, and the release shall not be deployed until the owner accepts that named difference in the decisions table or a fix is merged and re-verified.
+- **REQ-013** Before the deploy, the host verification shall compare 0.1.6 with the candidate on the production host, against one annotation library, for human, rat and mouse on GO BP, KEGG and Reactome with SYMBOL ids, plus one human custom-background run: both the annotation membership and the tables returned by the app's enrichment route.
+- **REQ-014** When the host comparison finds a difference other than an accepted difference, including a different order among rows with equal p-values, the verification shall exit non-zero, and the release shall not be deployed until the owner accepts that named difference in the decisions table or a fix is merged and re-verified.
 - **REQ-015** The deploy record shall contain the release commit, archive sha256, preflight result, comparison output and rollback target, and shall mark the sudo deploy as an owner step.
 
 ## Binary acceptance scenarios
@@ -148,77 +154,100 @@ Local libraries: `~/.local/share/richStudio/rlib-r46-ci-richr016` (0.1.6) for M0
 
 ### M0
 
-**AC-001** (REQ-001) Given the M0 commit and the 0.1.6 library, when `tests/testthat/test-richr-adoption.R` runs, then it passes with no skips and the `dev-r.sh` identity line reads `richR 0.1.6`; `git show --stat <M0>` lists only paths under `tests/`; and `git merge-base --is-ancestor <M0> <first M1 commit>` exits 0.
+**AC-001** (REQ-001) Given the M0 commit and the 0.1.6 library, when `tests/testthat/test-richr-adoption.R` runs, then it passes with no skips and the `dev-r.sh` identity line reads `richR 0.1.6`; and `git show --stat <M0>` lists only paths under `tests/`.
 
-**AC-002** (REQ-002) Given the fixtures, when the coverage block of `test-richr-adoption.R` runs, then it asserts that each class named in REQ-002 is present. The negative control needs 0.2.1, so M1 adds it: there, a call with only `pvalue = 0.05, padj = NULL` differs from the golden on every route, which shows the goldens can detect the defect.
+**AC-002** (REQ-002) Given the fixtures on 0.1.6, when the coverage block of `test-richr-adoption.R` runs, then it asserts that each class named in REQ-002 is present; that the two-column Reactome frame equals the three-column frame reduced to `GeneID, Annot`; that the Reactome golden's `Annot` holds names, with the shared name as exactly one row; and that every KEGG fixture pathway is in the label table of both richR versions (the id list is committed), with `04145` among them.
+
+**AC-016** (REQ-001) Checked in three parts: (a) closes M0, (b) closes M1, (c) closes M2. Given `BASE` = `ad9bce2` and the recorded M0 SHA: (a) when `git diff --exit-code BASE <M0> -- DESCRIPTION renv.lock R inst scripts .github` runs, then it exits 0, and `git log --format=%H BASE..<M0> -- <same paths>` prints nothing, and the SHA in the milestone row equals `<M0>`; (b) at the M1 head, `git diff --exit-code <M0> HEAD -- tests/fixtures/richr-adoption tests/testthat/helper-richr-adoption.R ':!tests/fixtures/richr-adoption/accepted-label-changes.tsv'` exits 0; (c) after the merge `git merge-base --is-ancestor <M0> origin/main` exits 0.
 
 ### M1
 
-**AC-003** (REQ-003) Given the 0.2.1 library and the unmodified M0 goldens, when `test-richr-adoption.R` runs `shiny_enrich` for each route, then `expect_identical` holds for row count, order, `Annot`, `Annotated`, `Significant` and `GeneID`, and `RichFactor`, `FoldEnrichment`, `zscore`, `Pvalue` and `Padj` are equal within 1e-12; an input with no reportable term returns a zero-row table with the same column names and types; and `git diff --exit-code <M0> HEAD -- <golden files>` exits 0.
+**AC-003** (REQ-003) Given the 0.2.1 library and the frozen M0 files, when `test-richr-adoption.R` runs `shiny_enrich` for each route (Reactome with the three-column frame), then `expect_identical` holds for column names and order, row count, row order, `Annot`, `Annotated`, `Significant` and `GeneID`, and for `Term` on GO and Reactome; on KEGG `Term`, `Level1`, `Level2` and `Level3` are identical except for rows in the accepted-label file; `RichFactor`, `FoldEnrichment`, `zscore`, `Pvalue` and `Padj` are equal within 1e-12; and an input with no reportable term returns a zero-row table with the golden's column names and types. As a negative control, a call with only `pvalue = 0.05, padj = NULL` differs from the golden on every route.
 
-**AC-004** (REQ-004) Given the M1 tree, when `git grep -nE 'richR::(richGO|richKEGG|enrich)\(' -- R` runs, then the only matches are the helper's call sites in `R/deg_enrich.R` and the self-check at `R/enrichment_background.R`; and `git grep -n 'integer.max' -- R/deg_enrich.R` returns one line.
+**AC-004** (REQ-004) Given the M1 tree, when `git grep -nE 'richR::(richGO|richKEGG|enrich)\(' -- R` runs, then it prints exactly four lines: three inside the helper in `R/deg_enrich.R` and the self-check in `R/enrichment_background.R`; and in `R/deg_enrich.R` each of `integer.max`, `<= 500`, `>= 10`, `>= 2` and `Pvalue < 0.05` occurs on exactly one line, inside the helper.
 
 **AC-005** (REQ-005) Given the custom-background golden, when `run_enrichment_jobs` runs on 0.2.1, then the table equals the golden under the AC-003 rules and the background record equals the golden record in every field except the richR version (`test-richr-adoption.R`).
 
-**AC-006** (REQ-006) Given a table with rows at `Pvalue` 0.049, exactly 0.05 and `NA`, and rows with `Padj` above 0.05, when `rr_network` runs on 0.2.1, then the drawn terms are exactly those with `Pvalue < 0.05`, including those with `Padj` above 0.05, and node and edge values equal the M0 golden; `test-ui-baseline.R` passes against the unmodified `figure-values.json`; and `git grep -n 'ggnetwork(' -- R scripts` shows `padj = NULL` on both calls.
+**AC-006** (REQ-006) Given a golden table of at most 50 terms that all share genes, with rows at `Pvalue` 0.049 and exactly 0.05, rows with `Padj` above 0.05 and no missing value, when `rr_network` runs on 0.2.1, then the drawn terms are exactly those with `Pvalue < 0.05`, and node and edge values equal the M0 golden; `test-ui-baseline.R` passes against the unmodified `figure-values.json`; and `git grep -n 'ggnetwork(' -- R scripts` shows `padj = NULL` on both calls.
 
-**AC-007** (REQ-007) Given a three-column Reactome annotation with R-HSA identifiers in `Term` and two identifiers sharing a name, when `shiny_enrich` runs, then `Annot` and `Term` hold pathway names, the shared name is one row equal to the golden, joining the result with a saved 0.1.6 table through the function around `R/rr_hmap.R:171` gives one row per pathway, and a cached copy of the annotation still has its three columns (`test-richr-adoption.R`).
+**AC-007** (REQ-007) Given the three-column Reactome frame of M0, as a data frame and as an `Annot` object, when `shiny_enrich` runs on 0.2.1, then the table equals the golden captured from the two-column frame, `Annot` and `Term` hold pathway names, the shared name is one row, joining the result with the golden as a saved table through `add_topterm_gs` and `merge_genesets` gives one row per pathway, and a cached copy of the annotation still has its three columns (`test-richr-adoption.R`).
 
-**AC-008** (REQ-008) Given the M1 tree, when `git grep -nE 'cd058a6|a88cfa6d|richR_0\.1\.6|richR = "0\.1\.6"|richR \(>= 0\.1|richR \(0\.1|"richR"\) >= "0\.1|richR 0\.1\.5 or' -- . ':!docs' ':!PROJECT_*' ':!logs' ':!tests/testthat/test-annotation-packages.R'` runs, then it prints nothing; the same check over `docs/DEPENDENCY_RUNTIME.md` shows 0.1.6 only as the previous pin; and `git grep -n 'packageVersion("richR")' -- R inst` shows no use that selects between result paths.
+**AC-008** (REQ-008) Given the M1 tree, when `git grep -nE 'cd058a6|a88cfa6d|richR_0\.1\.6|richR = "0\.1\.6"|richR \(>= 0\.1|richR \(0\.1|"richR"\) >= "0\.1|richR 0\.1\.5 or' -- . ':!docs' ':!PROJECT_*' ':!logs' ':!tests/testthat/test-annotation-packages.R' ':!tests/fixtures/richr-adoption' ':!scripts/deploy-dependency-update.sh'` runs, then it prints nothing; the same check over `docs/DEPENDENCY_RUNTIME.md` shows 0.1.6 only as the previous pin; and `git grep -n 'packageVersion("richR")' -- R inst` shows no use that selects between result paths.
 
-**AC-009** (REQ-009) Given the M1 tree, when `DESCRIPTION` and `renv.lock` are parsed, then `Depends` is `R (>= 4.6.0)`, the lock header is R `4.6.1` and Bioconductor `3.23`, and the lock's richR record has `Version` `0.2.1` and `RemoteSha` equal to the B11 commit (assertions in `test-richr-adoption.R` where the source tree is available; otherwise the reviewer runs the same parse).
+**AC-009** (REQ-009) Given the M1 tree, when the reviewer parses `DESCRIPTION` and `renv.lock`, then `Depends` is `R (>= 4.6.0)`; the lock's richR record has `Version` `0.2.1` and `RemoteSha` equal to the B11 commit; and the lock's `R` and `Bioconductor` entries equal those at `ad9bce2`.
 
-**AC-010** (REQ-010) Given the scripts, when `bash -n` runs on the three edited shell scripts, then it exits 0; `sha256sum` of the archive downloaded from the pinned URL equals B11; running `build-dev-rlib.sh` with one character of the digest changed in a temporary copy exits non-zero naming the mismatch before any install; and CI's archive step reports `digest_outcome: verified` for richR.
+**AC-010** (REQ-010) Given the scripts, when `bash -n` runs on the two edited shell scripts, then it exits 0; `sha256sum` of the archive downloaded from the pinned URL equals B11; running `build-dev-rlib.sh` with one character of the digest changed in a temporary copy exits non-zero naming the mismatch before any install; and CI's archive step reports `digest_outcome: verified` for richR.
 
 **AC-011** (REQ-011) Given a KEGG golden that includes `04145`, when the test runs on 0.2.1, then the changed `Term` and `Level3` match the accepted-label file and pass; and a test-local copy of that file without the row makes the comparison report a failure.
 
 **AC-012** (REQ-012) Given the M1 head, when CI runs, then every job is green on R 4.6.1 with richR 0.2.1; `test-enrichment-background.R` asserts that `shiny_enrich` equals the preserving call; and the reviewer lists every changed existing assertion from `git diff <M0> HEAD -- tests/testthat` and finds each one named in REQ-012.
 
+**AC-017** (REQ-016, D1) Given a saved KEGG table with `04145` "Phagosome" and a new one with "Phagocytosis", when they are combined through `add_topterm_gs` and through `merge_genesets`, then `test-richr-adoption.R` asserts two rows for that pathway, each with its own dataset's unchanged values, and one row for a pathway whose label did not change; and `NEWS.md` says that renamed KEGG pathways can appear twice when old and new results are combined.
+
+**AC-018** (REQ-016, D2 and D3) Given the richR version seam of the cache tests, when the key is computed for 0.1.6 and for 0.2.1, then the two hashes differ and an entry written under the first is not read under the second; and a result produced on 0.2.1 records `richR` `0.2.1` in its background record and in a saved project, while a project recorded with 0.1.6 still opens with equal data.
+
+**AC-019** (REQ-016, D5) Given the AC-006 table with one added row whose `Pvalue` is missing, when `rr_network` runs, then on 0.2.1 it draws the same terms and values as without that row; and the fixture README records what 0.1.6 did with the same table (figure values or error text), captured in M0.
+
+**AC-021** (REQ-017) Given the M1 tree, when `git diff --exit-code ad9bce2 HEAD -- scripts/deploy-dependency-update.sh` runs, then it exits 0; and `docs/DEPENDENCY_DEPLOYMENT.md` states before its first section that the script cannot run on R 4.6 and names `scripts/deploy-r46-release.sh`.
+
 ### M2
 
-**AC-013** (REQ-013) Given the merged commit, when the lead runs `bash scripts/deploy-r46-release.sh --preflight --release-sha <sha>` as `juhur` and then `scripts/measure-richr-adoption.R` against the live 0.1.6 release library and the preflight build library, then the output has one line per combination of species (human, rat), route (GO, KEGG, Reactome) and gene list, plus one human custom-background line, each with both row counts and a per-column equality result. Gene lists are the three demo lists (upper-cased symbols for human) and the 20-gene human fixture; each species has at least one list with 50 or more rows on GO.
+**AC-013** (REQ-013) Given the merged commit and a passed preflight, when the lead runs `scripts/measure-richr-adoption.R` on the host as `juhur`, once with the live 0.1.6 release library and once with the preflight build library, both against the live annotation library read-only and with `RICHSTUDIO_ANNOTATION_LIB` unset (so the annotation cache is off), then:
 
-**AC-014** (REQ-014) Given that script, when it compares equal inputs, then it exits 0; when a `Padj` value is altered in a copy of one result, then it exits non-zero naming the route, list and column; and the host run used for the deploy exits 0, or each reported difference has a dated owner decision in this document. KEGG label changes are printed and must all fall in the label columns of D1.
+- the versions of `org.Hs.eg.db`, `org.Rn.eg.db`, `org.Mm.eg.db`, `reactome.db` and `GO.db` are printed and equal on both sides;
+- for each species and route, the sets of (gene, term key) pairs, with Reactome after the adapter, are compared and both sizes and both set differences are printed;
+- for each species, route and gene list there is one line with both row counts and a per-column equality result. The lists are the three demo lists (upper-cased for human) and the 20-gene human fixture;
+- one human Reactome list is all genes of a shared-name pathway with 10 to 500 genes, chosen as the first such name in alphabetical order, and that pathway is reported on the 0.1.6 side;
+- one human custom-background line is present; and
+- every species and route has at least one list with one or more rows on the 0.1.6 side. A combination with none makes the script exit non-zero as "not exercised".
 
-**AC-015** (REQ-015) Given `docs/quality/ws015-deploy-record.md`, when the reviewer reads it, then it contains the verbatim `PREFLIGHT PASS` line, the comparison output, the release commit, the archive sha256 and the current live release path as rollback target; the sudo deploy reads "not run" until the owner has run it; and after the deploy it contains one live GO run and one live Reactome run whose tables equal the pre-deploy tables for the same input.
+**AC-014** (REQ-014) Given that script, when it compares equal inputs, then it exits 0; when a copy of one result has an altered `Padj`, a dropped row, two swapped rows, or an edited `GeneID`, then each case exits non-zero naming the route, list and kind of difference; two swapped rows with equal `Pvalue` are reported as their own class, "tie order"; and the host run used for the deploy exits 0, or each reported difference has a dated owner decision in this document. KEGG label changes are printed and must all fall in the label columns of D1.
+
+**AC-015** (REQ-015) Given `docs/quality/ws015-deploy-record.md`, when the reviewer reads it, then it contains the verbatim `PREFLIGHT PASS` line, the comparison output, the release commit, the archive sha256 and the current live release path as rollback target; the sudo deploy reads "not run" until the owner has run it; and after the deploy it contains one live GO run and one live Reactome run whose tables equal the tables saved from the live app before the swap (rollout step 3).
+
+**AC-020** (REQ-010) Given the merged commit on the host, when the lead runs the preflight from a temporary copy of `scripts/deploy-r46-release.sh` with one character of the richR digest changed, then it stops with `richR archive SHA256 mismatch` before any package is installed; and when the version check of `verify_release`, extracted verbatim, runs against a library holding richR 0.1.6, then it exits non-zero, while the same check on the preflight build library passes.
 
 ## Requirement-to-acceptance traceability
 
 | Requirement | Primary | Secondary |
 |---|---|---|
-| REQ-001 | AC-001 | AC-003 |
-| REQ-002 | AC-002 | AC-007, AC-011 |
-| REQ-003 | AC-003 | AC-002, AC-013 |
+| REQ-001 | AC-001, AC-016 | AC-003 |
+| REQ-002 | AC-002 | AC-003, AC-007, AC-011 |
+| REQ-003 | AC-003 | AC-007, AC-013 |
 | REQ-004 | AC-004 | AC-012 |
 | REQ-005 | AC-005 | AC-013 |
-| REQ-006 | AC-006 | AC-001 |
+| REQ-006 | AC-006 | AC-019 |
 | REQ-007 | AC-007 | AC-013 |
 | REQ-008 | AC-008 | AC-012 |
 | REQ-009 | AC-009 | AC-012 |
-| REQ-010 | AC-010 | AC-013 |
+| REQ-010 | AC-010, AC-020 | AC-012 |
 | REQ-011 | AC-011 | AC-014 |
 | REQ-012 | AC-012 | AC-006 |
 | REQ-013 | AC-013 | AC-014 |
 | REQ-014 | AC-014 | AC-015 |
 | REQ-015 | AC-015 | AC-013 |
+| REQ-016 | AC-017, AC-018, AC-019 | AC-011 |
+| REQ-017 | AC-021 | AC-008 |
 
 ## Risks and open items
 
 | ID | Item | Handling |
 |---|---|---|
-| OI-1 | Human Reactome may not be exactly reproducible. 0.1.6 matches the species name anywhere in the pathway name and uses every name of a multi-name identifier; 0.2.1 matches the prefix and keeps the first name. Gene order within `GeneID` may also differ for merged names. Only mouse is measured. | AC-013 measures it; REQ-014 stops the deploy on a difference. An adapter cannot restore a name that 0.2.1 dropped. |
-| OI-2 | D1 splits up to 12 renamed KEGG pathways into two rows when old and new results are combined. Joining by identifier would fix it but changes the heatmap and clustering code. | Accepted by OD-4 as written; the owner should confirm at kickoff. |
-| OI-3 | `scripts/deploy-dependency-update.sh:202` requires R 4.5.2 and richR 0.2.1 requires R 4.6, so this one-time script cannot succeed after the bump (the host's R 4.6.2 already stops it today). | Pins are updated for consistency only. Retiring the script is a separate decision. |
-| OI-4 | `renv.lock` package records date from R 4.5.2 and Bioconductor 3.22. Changing only the header and the richR record makes the stated runtime true but does not make the lock restorable; no restore was tested. | Stated in `docs/DEPENDENCY_RUNTIME.md`. A full refresh is out of scope. |
+| OI-1 | Reactome outside mouse may not be exactly reproducible, for two reasons. **Membership:** 0.1.6 matches the species name anywhere in the pathway name and uses every name of a multi-name identifier; 0.2.1 matches the prefix and keeps the first name. **Tie order:** rows with equal p-values keep the order in which the annotation lists the terms, and the two versions list Reactome pathways in different orders. Gene order inside `GeneID` follows the query and is not at risk. Mouse matched, including 22 tied rows (audit). | AC-013 measures it for human and rat. Neither kind is accepted in advance: REQ-014 stops the deploy until the owner decides. An adapter cannot restore a name that 0.2.1 dropped. |
+| OI-2 | **Owner confirmation at kickoff.** D1 shows a relabelled KEGG pathway as two rows when old and new results are combined. Joining by identifier would fix it but changes the heatmap and clustering code. | Accepted by OD-4 unless the owner overrides it; demonstrated by AC-017. |
+| OI-3 | `scripts/deploy-dependency-update.sh` keeps its 0.1.6 pins and can no longer be used (OD-7). | Documented by REQ-017. Deleting it is a separate decision. |
+| OI-4 | `renv.lock` is a historical R 4.5.2 / Bioconductor 3.22 record. Its one 0.2.1 record needs R 4.6, so the lock cannot be restored as a whole. CI, the deploy and the development library do not use it; no restore was tested. | Stated in `docs/DEPENDENCY_RUNTIME.md`. A full refresh is out of scope. |
 | OI-5 | Which existing tests move on 0.2.1 is predicted, not observed. | If a failing test is not named in REQ-012, stop and report it before editing the test. |
-| OI-6 | `install_dependencies.R:114` and `DEPLOYMENT.md:155` install richR without a pin, so they already give whatever `main` holds. | Not changed here; noted for the owner. |
+| OI-6 | `install_dependencies.R:114`, `DEPLOYMENT.md:155` and `README.md:50` install richR without a pin, so they give whatever the default branch holds. | Not changed here; noted for the owner. |
+| OI-7 | **Unmeasured residual risk.** Real-data equality is not shown for GO CC and MF, gene ID types other than SYMBOL, or any species except human, rat and mouse (zebrafish and C. elegans are pre-installed; the others install at run time). | Disclosed in the deploy record. By source reading the preserving rule does not depend on ontology, id type or species; the Reactome risks of OI-1 do depend on species. |
 
 ## Rollout and rollback
 
-1. (lead) Merge M1 to `main` after independent review and green CI; record the 40-character commit.
-2. (lead, host, as `juhur`, no sudo) Run the preflight and the comparison script; write both outputs into the record. Nothing live changes.
-3. (owner, plain terminal on the host or over SSH, any directory) `sudo bash scripts/deploy-r46-release.sh --run-id <token> --release-sha <sha>`. Reason: builds the root-owned release and swaps the live symlink. Without `sudo` it aborts.
-4. (lead, live browser) The two runs of AC-015; close the browser before any SSH tunnel.
+1. (lead) Merge the branch to `main` by fast-forward or merge commit, never squash or rebase, after independent review and green CI; record the 40-character commit and the M0 commit.
+2. (lead, host, as `juhur`, no sudo) Run the preflight, the refusal checks of AC-020 and the comparison script; write the outputs into the record. Nothing live changes.
+3. (lead, live browser) Before the swap, run one GO and one Reactome analysis in the live app, download both tables, and note their sha256 in the record.
+4. (owner, plain terminal on the host or over SSH, any directory) `sudo bash scripts/deploy-r46-release.sh --run-id <token> --release-sha <sha>`. Reason: builds the root-owned release and swaps the live symlink. Without `sudo` it aborts.
+5. (lead, live browser) Repeat the two runs and compare the tables (AC-015); close the browser before any SSH tunnel.
 
 **Rollback** is the previous release symlink, as in SPEC-WS-014. That release has its own sealed library with richR 0.1.6, so nothing is reinstalled, and its cache entries have a different key and cannot mix with the new ones. Projects saved after the deploy keep the same format and hold the same numbers; only the recorded engine version and D1 labels differ. Before the deploy, reverting the M1 commits is enough; the M0 goldens can stay.
 
@@ -233,9 +262,10 @@ Local libraries: `~/.local/share/richStudio/rlib-r46-ci-richr016` (0.1.6) for M0
 ### Out of Scope — Technology and format
 
 - Any edit to richR; supporting richR 0.1.x and 0.2.x side by side.
-- A full `renv.lock` refresh or restore, and retiring `scripts/deploy-dependency-update.sh`.
+- A full `renv.lock` refresh or restore, and deleting or repairing `scripts/deploy-dependency-update.sh`.
 - Project file format, annotation cache design, and R or Bioconductor upgrades on the host.
 
 ## HISTORY
 
+- 2026-12-24 (v0.2.0): Revision after plan-audit iteration 1 (FAIL 0.74, S1-S21) and lead decisions of the same day. All 21 findings are addressed; REQ-016, REQ-017, AC-016 to AC-021, OD-7, D5 and OI-7 added.
 - 2026-12-24 (v0.1.0): Planning-only draft from the source-level impact analysis and the host measurement of 2026-12-24. Line references verified at `ad9bce2`. Added while drafting: the strict network boundary (B8), the KEGG rename effect on joins (D1, OI-2), the loader constraint on the synthetic wrong version, and the R 4.5.2 guard conflict (OI-3).

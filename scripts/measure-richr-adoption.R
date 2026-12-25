@@ -7,12 +7,14 @@
 #   Rscript --vanilla scripts/measure-richr-adoption.R run \
 #     --old-lib <live release library> --new-lib <preflight build library> \
 #     --annotation-lib <annotation library> --checkout <checkout of the candidate> \
-#     --out <new empty directory>
+#     --out <new empty directory> [--timeout <seconds per child process, default 1800>]
 #
 # Exit status 0: nothing differs except KEGG labels (Term, Level2, Level3). Any other
-# difference, including a different order among rows with equal p-values, or a
-# combination that was not exercised, exits 1. `compare <old.rds> <new.rds>` repeats
-# the comparison of two saved sides.
+# difference, including a different order among rows with equal p-values, a KEGG label
+# that became missing or blank (unless the checkout's accepted-label list holds it), a
+# combination that was not exercised or a child process that passed the time limit,
+# exits 1. `compare <old.rds> <new.rds> [--accepted <tsv>]` repeats the comparison of
+# two saved sides.
 
 species_list <- c("human", "rat", "mouse")
 route_list <- c("GO", "KEGG", "Reactome")
@@ -163,9 +165,26 @@ same_values <- function(old, new) {
   }
 }
 
+# The accepted KEGG label changes (pathway, column, old, new); none without a file.
+read_accepted <- function(path) {
+  if (is.null(path)) return(NULL)
+  utils::read.delim(path, colClasses = "character", quote = "", na.strings = "NA")
+}
+
+is_blank <- function(x) is.na(x) | !nzchar(trimws(x))
+
+# Which of these label changes the accepted list holds.
+listed_label <- function(accepted, pathway, column, old, new) {
+  vapply(seq_along(pathway), function(i) {
+    same_new <- if (is.na(new[[i]])) is.na(accepted$new) else accepted$new %in% new[[i]]
+    any(accepted$pathway == pathway[[i]] & accepted$column == column &
+          accepted$old == old[[i]] & same_new, na.rm = TRUE)
+  }, logical(1))
+}
+
 # Differences between the 0.1.6 and the candidate table of one combination.
 # `fail` blocks the merge; `note` holds accepted KEGG label changes.
-compare_table <- function(old, new, route) {
+compare_table <- function(old, new, route, accepted = NULL) {
   fail <- character()
   note <- character()
   columns <- character()
@@ -210,9 +229,16 @@ compare_table <- function(old, new, route) {
     if (!length(differ)) {
       columns <- c(columns, paste0(column, "=same"))
     } else if (route == "KEGG" && column %in% label_columns) {
-      columns <- c(columns, paste0(column, "=label"))
+      lost <- differ[is_blank(new[[column]][differ]) & !is_blank(old[[column]][differ])]
+      lost <- lost[!listed_label(accepted, old_key[lost], column, old[[column]][lost],
+                                 new[[column]][lost])]
+      columns <- c(columns, paste0(column, if (length(lost)) "=LOST" else "=label"))
       note <- c(note, sprintf("KEGG label %s %s: '%s' -> '%s'", column, old_key[differ],
                               old[[column]][differ], new[[column]][differ]))
+      if (length(lost)) {
+        fail <- c(fail, sprintf("label: %s became missing in %d rows, first %s", column,
+                                length(lost), old_key[lost[[1L]]]))
+      }
     } else {
       columns <- c(columns, paste0(column, "=DIFFERENT"))
       fail <- c(fail, sprintf("values: %s differs in %d rows, first %s", column, length(differ),
@@ -225,7 +251,7 @@ compare_table <- function(old, new, route) {
 n_rows <- function(x) if (is.data.frame(x)) nrow(x) else NA_integer_
 
 # Returns TRUE when the candidate side may be merged.
-compare_sides <- function(old, new) {
+compare_sides <- function(old, new, accepted = NULL) {
   problems <- character()
   problem <- function(...) {
     text <- paste0(...)
@@ -257,7 +283,7 @@ compare_sides <- function(old, new) {
   say("== result tables")
   for (key in union(names(old$tables), names(new$tables))) {
     part <- strsplit(key, "/", fixed = TRUE)[[1L]]
-    result <- compare_table(old$tables[[key]], new$tables[[key]], part[[2L]])
+    result <- compare_table(old$tables[[key]], new$tables[[key]], part[[2L]], accepted)
     say(key, ": rows ", n_rows(old$tables[[key]]), " / ", n_rows(new$tables[[key]]), " | ",
         paste(result$columns, collapse = " "))
     for (note in result$note) say("  ", note)
@@ -296,8 +322,9 @@ compare_sides <- function(old, new) {
 
 # ---- command line ---------------------------------------------------------------
 
-option_value <- function(args, name) {
+option_value <- function(args, name, default = NULL) {
   at <- match(paste0("--", name), args)
+  if (is.na(at) && !is.null(default)) return(default)
   if (is.na(at) || at == length(args)) stop("missing --", name)
   args[[at + 1L]]
 }
@@ -305,7 +332,8 @@ option_value <- function(args, name) {
 main <- function(args) {
   command <- args[[1L]]
   if (command == "compare") {
-    ok <- compare_sides(readRDS(args[[2L]]), readRDS(args[[3L]]))
+    accepted <- if ("--accepted" %in% args) read_accepted(option_value(args, "accepted"))
+    ok <- compare_sides(readRDS(args[[2L]]), readRDS(args[[3L]]), accepted)
     quit(status = if (ok) 0L else 1L)
   }
   checkout <- normalizePath(option_value(args, "checkout"), mustWork = TRUE)
@@ -326,24 +354,34 @@ main <- function(args) {
     if (dir.exists(out) && length(list.files(out, all.files = TRUE, no.. = TRUE))) {
       stop("--out must be a new or empty directory: ", out)
     }
+    limit <- option_value(args, "timeout", default = "1800")
+    if (!grepl("^[1-9][0-9]{0,5}$", limit)) {
+      stop("--timeout must be a whole number of seconds from 1 to 999999")
+    }
+    limit <- as.integer(limit)
+    accepted <- read_accepted(file.path(checkout, "tests", "fixtures", "richr-adoption",
+                                        "accepted-label-changes.tsv"))
     dir.create(out, recursive = TRUE, showWarnings = FALSE)
     self <- sub("^--file=", "", grep("^--file=", commandArgs(FALSE), value = TRUE)[[1L]])
-    child <- function(...) {
-      status <- system2(file.path(R.home("bin"), "Rscript"), shQuote(c("--vanilla", self, ...)))
-      if (status != 0L) stop("child process failed with status ", status)
+    child <- function(label, ...) {
+      # system2 reports 124 when it stops a child at the limit.
+      status <- suppressWarnings(system2(file.path(R.home("bin"), "Rscript"),
+                                         shQuote(c("--vanilla", self, ...)), timeout = limit))
+      if (status == 124L) stop("child process '", label, "' passed the time limit of ", limit, " s")
+      if (status != 0L) stop("child process '", label, "' failed with status ", status)
     }
     common <- c("--checkout", checkout, "--annotation-lib", annotation_lib, "--out", out)
-    child("prepare", "--lib", option_value(args, "new-lib"), common)
+    child("prepare", "prepare", "--lib", option_value(args, "new-lib"), common)
     for (side in c("old", "new")) {
       say("== ", side, " side")
-      child("collect", "--lib", option_value(args, paste0(side, "-lib")),
+      child(paste("collect", side), "collect", "--lib", option_value(args, paste0(side, "-lib")),
             "--side", paste0(side, ".rds"), common)
     }
     old <- readRDS(file.path(out, "old.rds"))
     new <- readRDS(file.path(out, "new.rds"))
     say("richR ", old$richR, " (0.1.6 side) / ", new$richR, " (candidate side)")
     if (old$richR != "0.1.6" || new$richR != "0.2.1") stop("the two libraries are not 0.1.6 and 0.2.1")
-    quit(status = if (compare_sides(old, new)) 0L else 1L)
+    quit(status = if (compare_sides(old, new, accepted)) 0L else 1L)
   } else {
     stop("usage: run | prepare | collect | compare")
   }

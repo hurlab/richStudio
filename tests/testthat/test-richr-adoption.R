@@ -220,3 +220,264 @@ test_that("AC-002 each engine reproduces the golden cluster tables of A + B with
     expect_true("Phagosome" %in% result$cluster_df$Term, info = engine)
   }
 })
+
+# ==== SPEC-WS-015 M1: the same app routes on richR 0.2.1 ==========================
+
+test_that("AC-003 a call with only pvalue = 0.05, padj = NULL differs from every golden", {
+  genes <- richr_adoption_query("main")
+  bare <- list(
+    go = richR::richGO(x = genes, godata = richr_adoption_annot("go"), ontology = "BP",
+                       pvalue = 0.05, padj = NULL),
+    kegg = richR::richKEGG(x = genes, kodata = richr_adoption_annot("kegg"),
+                           pvalue = 0.05, padj = NULL),
+    reactome = richR::enrich(x = genes, object = richr_adoption_annot("reactome"),
+                             pvalue = 0.05, padj = NULL)
+  )
+  for (route in richr_adoption_routes) {
+    golden <- richr_adoption_golden(paste0(route, "-main"))
+    expect_gt(length(richr_adoption_route_diff(bare[[route]]@result, route, golden)), 0L)
+  }
+})
+
+test_that("AC-011 the changed KEGG labels pass only while both accepted rows are listed", {
+  accepted <- richr_adoption_accepted()
+  expect_identical(paste(accepted$pathway, accepted$column, accepted$old, accepted$new),
+                   c("04145 Term Phagosome Phagocytosis", "04145 Level3 Phagosome Phagocytosis"))
+  golden <- richr_adoption_golden("kegg-main")
+  actual <- richr_adoption_enrich("kegg", richr_adoption_query("main"))
+  expect_identical(richr_adoption_route_diff(actual, "kegg", golden, accepted), character(0))
+  for (column in c("Term", "Level3")) {
+    problems <- richr_adoption_route_diff(actual, "kegg", golden,
+                                          accepted[accepted$column != column, ])
+    expect_length(problems, 1L)
+    expect_match(problems, paste0("^", column, " row "))
+  }
+})
+
+# ---- Reactome with the frame richR 0.2.1 builds ----------------------------------
+
+test_that("AC-007 the three-column Reactome annotation gives the name-keyed goldens", {
+  for (as in c("data.frame", "Annot")) {
+    builder <- richr_adoption_builder("reactome3", as)
+    for (query in c("main", "none")) {
+      actual <- richr_adoption_quiet(richStudio:::shiny_enrich(
+        data.frame(gene = richr_adoption_query(query)), "gene", "custom", "Reactome", "SYMBOL",
+        "BP", annotation_builder = builder))@result
+      golden <- richr_adoption_golden(paste0("reactome-", query))
+      expect_identical(richr_adoption_route_diff(actual, "reactome", golden), character(0),
+                       info = paste(as, query))
+    }
+  }
+})
+
+test_that("AC-007 names are the keys, one row for the shared name, one row per pathway when joined", {
+  actual <- richr_adoption_enrich("reactome", richr_adoption_query("main"),
+                                  builder = function(species, keytype, anntype) {
+                                    richr_adoption_annot("reactome3")
+                                  })
+  golden <- richr_adoption_golden("reactome-main")
+  expect_false(any(grepl("^R-HSA-", c(actual$Annot, actual$Term))))
+  expect_identical(actual$Term, actual$Annot)
+  expect_identical(sum(actual$Annot == "Defective ABCA3 causes SMDP3"), 1L)
+
+  heat <- richStudio:::add_topterm_gs(data.frame(), golden, "saved", "Pvalue", 0.05, 100)
+  heat <- richStudio:::add_topterm_gs(heat, actual, "new", "Pvalue", 0.05, 100)
+  merged <- richStudio::merge_genesets(list(saved = golden, new = actual))
+  for (joined in list(heat, merged)) {
+    expect_identical(nrow(joined), nrow(golden))
+    expect_false(anyDuplicated(joined$Annot) > 0L)
+    expect_false(anyNA(joined$Pvalue_saved) || anyNA(joined$Pvalue_new))
+  }
+})
+
+test_that("AC-007 the cached Reactome annotation keeps its three columns", {
+  withr::local_envvar(RICHSTUDIO_ANNOTATION_LIB = "")
+  richStudio:::annotation_cache_reset()
+  withr::defer(richStudio:::annotation_cache_reset())
+  testthat::local_mocked_bindings(annotation_attach_reactome = function(anntype) invisible(FALSE),
+                                  .package = "richStudio")
+  stub <- function(species, keytype, anntype) richr_adoption_annot("reactome3")
+  cached <- function(species, keytype, anntype) {
+    richStudio:::richstudio_build_annotation(species, keytype, anntype, .builder = stub)
+  }
+  actual <- richr_adoption_enrich("reactome", richr_adoption_query("main"),
+                                  builder = function(species, keytype, anntype) {
+                                    suppressMessages(cached(species, keytype, anntype))
+                                  })
+  expect_identical(richr_adoption_route_diff(actual, "reactome",
+                                             richr_adoption_golden("reactome-main")), character(0))
+  again <- suppressMessages(cached("custom", "SYMBOL", "Reactome"))
+  expect_identical(attr(again, "cache_source"), "memory")
+  expect_identical(names(again@annot), c("GeneID", "Term", "Annot"))
+})
+
+# ---- combined KEGG results with a renamed pathway ---------------------------------
+
+test_that("AC-017 (a) a saved and a new KEGG table give two rows for the renamed pathway", {
+  saved <- richr_adoption_golden("kegg-main")
+  new <- richr_adoption_enrich("kegg", richr_adoption_query("main"))
+  unchanged <- setdiff(saved$Annot, "04145")[[1L]]
+
+  heat <- richStudio:::add_topterm_gs(data.frame(), saved, "saved", "Pvalue", 0.05, 100)
+  heat <- richStudio:::add_topterm_gs(heat, new, "new", "Pvalue", 0.05, 100)
+  merged <- richStudio::merge_genesets(list(saved = saved, new = new))
+
+  for (joined in list(heat, merged)) {
+    expect_identical(sum(joined$Annot == "04145"), 2L)
+    expect_identical(sum(joined$Annot == unchanged), 1L)
+    old_row <- joined[joined$Annot == "04145" & joined$Term == "Phagosome", ]
+    new_row <- joined[joined$Annot == "04145" & joined$Term == "Phagocytosis", ]
+    expect_identical(old_row$Pvalue_saved, saved$Pvalue[saved$Annot == "04145"])
+    expect_identical(new_row$Pvalue_new, new$Pvalue[new$Annot == "04145"])
+    expect_true(is.na(old_row$Pvalue_new) && is.na(new_row$Pvalue_saved))
+  }
+})
+
+test_that("AC-017 (b) Legacy Kappa stops before richR with the advice and both labels", {
+  called <- 0L
+  testthat::local_mocked_bindings(richCluster = function(...) called <<- called + 1L,
+                                  .package = "richR")
+  stopped <- tryCatch(richr_adoption_cluster("richR", "new"), error = function(e) e)
+  expect_s3_class(stopped, "error")
+  expect_identical(called, 0L)
+  shown <- richStudio:::workspace_jobs_error_summary(stopped)
+  expect_match(shown, "Run the older gene list again on the current version", fixed = TRUE)
+  for (text in c("04145", "Phagosome", "Phagocytosis")) {
+    expect_match(shown, text, fixed = TRUE)
+  }
+})
+
+test_that("AC-017 (b) the message names two repeated pathways, counts the rest and fits", {
+  keys <- c("04145", "04145", "04110", "04110", "04210", "04210", "04650", "04650", "04151")
+  table <- data.frame(Annot = keys, Term = paste(keys, seq_along(keys)), GeneID = "g1,g2",
+                      Pvalue = 0.01, Padj = 0.02)
+  stopped <- tryCatch(richStudio::perform_clustering(table, "richR", list()), error = function(e) e)
+  shown <- richStudio:::workspace_jobs_error_summary(stopped)
+  expect_match(shown, "04145 (04145 1 / 04145 2), 04110 (04110 3 / 04110 4) and 2 others",
+               fixed = TRUE)
+  expect_lt(nchar(shown), 300L)
+  expect_false(grepl("\n", conditionMessage(stopped), fixed = TRUE))
+})
+
+test_that("AC-017 (c) Hierarchical and DAVID-style run and count the renamed pathway twice", {
+  # The clusters recorded on richR 0.1.6 in the frozen fixture README.
+  observed <- list(
+    hierarchical = list(
+      Annot_1 = c("04210", "04144", NA, "04145", "04151"),
+      Annot_2 = c("04210", "04144", "04145", NA, "04151"),
+      Term = c("Apoptosis", "Endocytosis", "Phagocytosis", "Phagosome",
+               "PI3K-Akt signaling pathway")),
+    david = list(
+      Annot_1 = c("04210", "04145", NA, "04151", "04144"),
+      Annot_2 = c("04210", NA, "04145", "04151", "04144"),
+      Term = c("Apoptosis", "Phagosome", "Phagocytosis", "PI3K-Akt signaling pathway",
+               "Endocytosis"))
+  )
+  for (engine in names(observed)) {
+    old <- richr_adoption_cluster(engine, "old")
+    new <- richr_adoption_cluster(engine, "new")
+    expect_true(isTRUE(new$success), info = engine)
+    renamed <- function(result) {
+      merged <- result$cluster_result$raw_result$merged_df
+      sum(merged$Term %in% c("Phagosome", "Phagocytosis"))
+    }
+    expect_identical(renamed(old), 1L, info = engine)
+    expect_identical(renamed(new), 2L, info = engine)
+    clusters <- richr_adoption_plain(new$cluster_df)
+    expect_identical(as.integer(clusters$Cluster), rep(1L, 5L), info = engine)
+    for (column in names(observed[[engine]])) {
+      expect_identical(as.character(clusters[[column]]), observed[[engine]][[column]],
+                       info = paste(engine, column))
+    }
+    expect_identical(as.character(clusters$Representative_Term), rep("Apoptosis", 5L),
+                     info = engine)
+  }
+})
+
+# ---- the richR version in the cache key, records and saved projects ------------------
+
+test_that("AC-018 a cache entry written for richR 0.1.6 is not read for 0.2.1", {
+  root <- withr::local_tempdir()
+  parent <- file.path(root, "annotation")
+  lib <- file.path(parent, "r4.6-bioc3.23")
+  dir.create(lib, recursive = TRUE, mode = "0755")
+  Sys.chmod(parent, "0755")
+  Sys.chmod(lib, "0755")
+  withr::local_envvar(RICHSTUDIO_ANNOTATION_LIB = lib)
+  richStudio:::annotation_cache_reset()
+  withr::defer(richStudio:::annotation_cache_reset())
+
+  state <- new.env()
+  state$builds <- 0L
+  state$richR <- "0.1.6"
+  testthat::local_mocked_bindings(
+    annotation_org_package = function(species) "org.Fake.eg.db",
+    annotation_package_versions = function(pkgs) vapply(pkgs, function(p) {
+      if (identical(p, "richR")) state$richR else "1.0"
+    }, character(1)),
+    annotation_remote_sha = function(pkg) "",
+    .package = "richStudio")
+  testthat::local_mocked_bindings(
+    buildAnnot = function(species, keytype, anntype, ...) {
+      state$builds <- state$builds + 1L
+      richr_adoption_annot("kegg")
+    }, .package = "richR")
+  build <- function() {
+    suppressMessages(richStudio:::richstudio_build_annotation("human", "SYMBOL", "KEGG"))
+  }
+  hash <- function() richStudio:::annotation_cache_key("human", "SYMBOL", "KEGG")$hash
+
+  old_hash <- hash()
+  expect_identical(attr(build(), "cache_source"), "built")
+  state$richR <- "0.2.1"
+  expect_false(identical(hash(), old_hash))
+  richStudio:::annotation_cache_reset()
+  expect_identical(attr(build(), "cache_source"), "built")
+  expect_identical(state$builds, 2L)
+  expect_identical(attr(build(), "cache_source"), "memory")
+})
+
+test_that("AC-018 results record richR 0.2.1 and a project recorded with 0.1.6 opens unchanged", {
+  run <- richr_adoption_background_run("kegg")
+  expect_identical(run$background$annotation$richR, "0.2.1")
+
+  session_of <- function(background) {
+    rr <- run$result
+    attr(rr, "richstudio_background") <- background
+    list(version = "1.0", degnames = character(), degdfs = list(), rrnames = "kegg",
+         rrdfs = list(kegg = rr), clusnames = character(), clusdfs = list(), cluslists = list())
+  }
+  folder <- withr::local_tempdir()
+  save_project <- function(session, name) {
+    path <- file.path(folder, name)
+    richStudio:::project_write(session, list(), path)
+    path
+  }
+  opened <- richStudio:::project_import_read(save_project(session_of(run$background), "new.zip"))
+  expect_identical(opened$manifest$software$engine$version$value, "0.2.1")
+  expect_identical(opened$rrdfs, session_of(run$background)$rrdfs)
+
+  old_background <- run$background
+  old_background$annotation$richR <- "0.1.6"
+  old_path <- local({
+    testthat::local_mocked_bindings(project_package_version = function(pkg) "0.1.6",
+                                    .package = "richStudio")
+    save_project(session_of(old_background), "old.zip")
+  })
+  reopened <- richStudio:::project_import_read(old_path)
+  expect_identical(reopened$manifest$software$engine$version$value, "0.1.6")
+  expect_identical(reopened$rrdfs, session_of(old_background)$rrdfs)
+})
+
+# ---- network figure ------------------------------------------------------------
+
+test_that("AC-019 a row with a missing Pvalue changes nothing in the network figure", {
+  input <- richr_adoption_network_input()
+  missing_row <- data.frame(Annot = "NT10", Term = "network term J", Annotated = 11L,
+                            Significant = 3L, Pvalue = NA_real_, Padj = 0.09,
+                            GeneID = "n01,n04,n08")
+  values <- richr_adoption_network_values(richr_adoption_network(rbind(input, missing_row)))
+  golden <- jsonlite::fromJSON(richr_adoption_path("golden-network.json"),
+                               simplifyVector = FALSE)
+  expect_identical(richr_adoption_json(values), golden)
+})

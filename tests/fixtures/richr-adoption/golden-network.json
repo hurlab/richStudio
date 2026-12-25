@@ -1,0 +1,67 @@
+{
+  "n_nodes": 7,
+  "n_edges": 10,
+  "nodes": {
+    "network term A": {
+      "color": "#FFA500",
+      "drawn_colour": "#4B0055",
+      "size": "6.9897000433601884",
+      "shape": "20",
+      "alpha": "0.69999999999999996"
+    },
+    "network term B": {
+      "color": "#FF5D00",
+      "drawn_colour": "#008A98",
+      "size": "6.0205999132796242",
+      "shape": "20",
+      "alpha": "0.69999999999999996"
+    },
+    "network term C": {
+      "color": "#FF3D00",
+      "drawn_colour": "#00B785",
+      "size": "4.7712125471966242",
+      "shape": "20",
+      "alpha": "0.69999999999999996"
+    },
+    "network term D": {
+      "color": "#FF1A00",
+      "drawn_colour": "#98D84A",
+      "size": "6.0205999132796242",
+      "shape": "20",
+      "alpha": "0.69999999999999996"
+    },
+    "network term E": {
+      "color": "#FF0600",
+      "drawn_colour": "#E5E22B",
+      "size": "4.7712125471966242",
+      "shape": "20",
+      "alpha": "0.69999999999999996"
+    },
+    "network term F": {
+      "color": "#FF0100",
+      "drawn_colour": "#F7E330",
+      "size": "4.7712125471966242",
+      "shape": "20",
+      "alpha": "0.69999999999999996"
+    },
+    "network term G": {
+      "color": "#FF0000",
+      "drawn_colour": "#FDE333",
+      "size": "4.7712125471966242",
+      "shape": "20",
+      "alpha": "0.69999999999999996"
+    }
+  },
+  "edges": {
+    "network term A | network term B": "0.088898669258494198",
+    "network term A | network term C": "0.084197144636329185",
+    "network term A | network term F": "0.052139427662126411",
+    "network term B | network term D": "0.05993663547251802",
+    "network term B | network term F": "0.054626778054692238",
+    "network term B | network term G": "0.050713395321704893",
+    "network term C | network term D": "0.058867194044335644",
+    "network term D | network term E": "0.085391256382996647",
+    "network term E | network term F": "0.063826318320514622",
+    "network term F | network term G": "0.061075025420860282"
+  }
+}

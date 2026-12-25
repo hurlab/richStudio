@@ -1,0 +1,23 @@
+{
+  "mode": "explicit",
+  "source": "Explicit background (measured and annotated)",
+  "background_digest": "4423a70b93b9e21fa14b209284234b7095487bd432a5217751a5299854c509cb",
+  "submitted_count": 515,
+  "mapped_size": 512,
+  "unique_count": 514,
+  "duplicate_count": 1,
+  "invalid_count": 0,
+  "unmapped_count": 2,
+  "query_effective": 34,
+  "query_unmapped_count": 1,
+  "query_excluded_count": 0,
+  "query_rule": "Query genes outside the effective universe block the run.",
+  "annotation": {
+    "species": "custom",
+    "anntype": "KEGG",
+    "keytype": "SYMBOL",
+    "ontology": "BP",
+    "annotation_genes": 1000
+  },
+  "unavailable": []
+}

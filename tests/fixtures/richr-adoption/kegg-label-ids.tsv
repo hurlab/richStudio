@@ -1,0 +1,19 @@
+id	Term_0.1.6	Term_0.2.1	Level1_0.1.6	Level1_0.2.1	Level2_0.1.6	Level2_0.2.1	Level3_0.1.6	Level3_0.2.1
+00010	Glycolysis / Gluconeogenesis	Glycolysis / Gluconeogenesis	Metabolism	Metabolism	Carbohydrate metabolism	Carbohydrate metabolism	Glycolysis / Gluconeogenesis	Glycolysis / Gluconeogenesis
+00020	Citrate cycle (TCA cycle)	Citrate cycle (TCA cycle)	Metabolism	Metabolism	Carbohydrate metabolism	Carbohydrate metabolism	Citrate cycle (TCA cycle)	Citrate cycle (TCA cycle)
+00030	Pentose phosphate pathway	Pentose phosphate pathway	Metabolism	Metabolism	Carbohydrate metabolism	Carbohydrate metabolism	Pentose phosphate pathway	Pentose phosphate pathway
+00040	Pentose and glucuronate interconversions	Pentose and glucuronate interconversions	Metabolism	Metabolism	Carbohydrate metabolism	Carbohydrate metabolism	Pentose and glucuronate interconversions	Pentose and glucuronate interconversions
+00051	Fructose and mannose metabolism	Fructose and mannose metabolism	Metabolism	Metabolism	Carbohydrate metabolism	Carbohydrate metabolism	Fructose and mannose metabolism	Fructose and mannose metabolism
+00052	Galactose metabolism	Galactose metabolism	Metabolism	Metabolism	Carbohydrate metabolism	Carbohydrate metabolism	Galactose metabolism	Galactose metabolism
+00061	Fatty acid biosynthesis	Fatty acid biosynthesis	Metabolism	Metabolism	Lipid metabolism	Lipid metabolism	Fatty acid biosynthesis	Fatty acid biosynthesis
+00190	Oxidative phosphorylation	Oxidative phosphorylation	Metabolism	Metabolism	Energy metabolism	Energy metabolism	Oxidative phosphorylation	Oxidative phosphorylation
+00620	Pyruvate metabolism	Pyruvate metabolism	Metabolism	Metabolism	Carbohydrate metabolism	Carbohydrate metabolism	Pyruvate metabolism	Pyruvate metabolism
+03010	Ribosome	Ribosome	Genetic Information Processing	Genetic Information Processing	Translation	Translation	Ribosome	Ribosome
+04010	MAPK signaling pathway	MAPK signaling pathway	Environmental Information Processing	Environmental Information Processing	Signal transduction	Signal transduction	MAPK signaling pathway	MAPK signaling pathway
+04060	Cytokine-cytokine receptor interaction	Cytokine-cytokine receptor interaction	Environmental Information Processing	Environmental Information Processing	Signaling molecules and interaction	Signaling molecules and interaction	Cytokine-cytokine receptor interaction	Cytokine-cytokine receptor interaction
+04110	Cell cycle	Cell cycle	Cellular Processes	Cellular Processes	Cell growth and death	Cell growth and death	Cell cycle	Cell cycle
+04144	Endocytosis	Endocytosis	Cellular Processes	Cellular Processes	Transport and catabolism	Transport and catabolism	Endocytosis	Endocytosis
+04145	Phagosome	Phagocytosis	Cellular Processes	Cellular Processes	Transport and catabolism	Transport and catabolism	Phagosome	Phagocytosis
+04151	PI3K-Akt signaling pathway	PI3K-Akt signaling pathway	Environmental Information Processing	Environmental Information Processing	Signal transduction	Signal transduction	PI3K-Akt signaling pathway	PI3K-Akt signaling pathway
+04210	Apoptosis	Apoptosis	Cellular Processes	Cellular Processes	Cell growth and death	Cell growth and death	Apoptosis	Apoptosis
+04310	Wnt signaling pathway	Wnt signaling pathway	Environmental Information Processing	Environmental Information Processing	Signal transduction	Signal transduction	Wnt signaling pathway	Wnt signaling pathway

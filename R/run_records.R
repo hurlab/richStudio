@@ -88,7 +88,9 @@ workspace_run_records_parse <- function(s) {
     stop("run_records_json is not a single string", call. = FALSE)
   }
   x <- tryCatch(
-    jsonlite::fromJSON(s, simplifyVector = FALSE),
+    # parse_json treats the string as JSON text only; fromJSON would open a
+    # path or URL found in a loaded session file.
+    jsonlite::parse_json(s, simplifyVector = FALSE),
     error = function(e) {
       stop("run_records_json could not be parsed: parse error", call. = FALSE)
     }

@@ -729,3 +729,18 @@ test_that("a tampered tracking member is rejected and the workspace is unchanged
     expect_identical(app$jobs$generation, 1L)
   }
 })
+
+test_that("run_records_json is parsed as JSON text, never opened as a path or URL", {
+  path <- tempfile(fileext = ".json")
+  on.exit(unlink(path), add = TRUE)
+  writeLines("[]", path)
+  expect_error(
+    richStudio:::workspace_run_records_parse(path),
+    "could not be parsed"
+  )
+  expect_error(
+    richStudio:::workspace_run_records_parse("http://127.0.0.1:9/records.json"),
+    "could not be parsed"
+  )
+  expect_identical(richStudio:::workspace_run_records_parse("[]"), list())
+})

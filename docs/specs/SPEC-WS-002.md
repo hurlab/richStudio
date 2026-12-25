@@ -2,9 +2,9 @@
 id: "SPEC-WS-002"
 title: "Design system, accessible components and audited screen handoff"
 version: "0.1.0"
-status: draft
+status: completed
 created: "2026-10-20"
-updated: "2026-10-20"
+updated: "2026-12-24"
 author: "workspace planning team"
 priority: P1
 phase: "v0.1.7 target"

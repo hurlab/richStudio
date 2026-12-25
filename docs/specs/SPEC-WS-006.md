@@ -2,9 +2,9 @@
 id: "SPEC-WS-006"
 title: "Persistent run status, owned jobs and stale-result protection"
 version: "0.1.0"
-status: draft
+status: completed
 created: "2026-10-20"
-updated: "2026-10-23"
+updated: "2026-12-24"
 author: "workspace planning team"
 priority: P1
 phase: "v0.1.7 target"

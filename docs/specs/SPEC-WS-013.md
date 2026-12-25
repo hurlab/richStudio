@@ -2,9 +2,9 @@
 id: "SPEC-WS-013"
 title: "Workspace UI/UX restructure"
 version: "0.3.8"
-status: draft
+status: completed
 created: "2026-11-03"
-updated: "2026-11-04"
+updated: "2026-12-24"
 author: "workspace planning team"
 priority: P1
 phase: "v0.1.7 target"

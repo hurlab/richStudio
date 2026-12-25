@@ -2,9 +2,9 @@
 id: "SPEC-WS-014"
 title: "Species annotation packages: deploy-time library and guarded runtime install"
 version: "0.3.3"
-status: draft
+status: completed
 created: "2026-11-06"
-updated: "2026-11-06"
+updated: "2026-12-24"
 author: "workspace planning team"
 priority: P0
 phase: "v0.1.7 target"

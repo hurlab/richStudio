@@ -13,71 +13,76 @@ visualization, saved sessions and exports. Conversation Korean; artifacts Englis
 
 ## 2. Current State
 
-**Completed in Session 2026-10-30 20:43 CDT: compact workflow implementation, owner-run deployment and actual public/native verification.**
+Updated 2026-12-24.
 
-- Actual application source `e8fef99a07b744dfdfcbb69f226e3a624fdce51e`; live release `/opt/richStudio/releases/richStudio-e8fef99a07b744dfdfcbb69f226e3a624fdce51e-20261031T012242Z`.
-- Site https://hurlab.med.und.edu/richStudio/ ; SSH juhur@100.94.67.89. Owner executed the prepared command; DEPLOY COMPLETE, service active; previous4bc retained.
-- Seven workflow menus compacted. Enrich desktop related settings use two columns; narrow screens stack. Initial desktop Run bottom526.265625px; populated spans641.65625/661.65625px versus1044.34375 baseline (38.56%/36.64% reduction).
-- All17non-UI definitions,155control expressions and scientific/heatmap boundaries remain intact. Old33777CSSbytes preserved; total34803bytes SHA256 `b3c1ad641912f6597f5cdc6c2324fb59e66d70c38d2133efbb855cde30d1e78f`.
-- Full wide Enrich document is longer because retained previews move below the compact primary form; no total-page-height reduction is claimed.
-- **In progress (records/local gap only):** SPEC-COMPACTUI-001 v0.1.2 frontmatter remains in-progress. Two local native-zoom launches failed before Chromium page creation; public success does not rewrite those failures.
-- Prior completed heatmap/scientific/manuscript/deployment-recovery milestones remain completed. Preserve their evidence/worktrees; no new analysis or figure refresh is requested.
+- `origin/main` = `9f4cd8c1993189f414e0d1acdce3091bf015d6e9` (PR #8, fast-forward; plain wording for Run app-log outcomes).
+- **Not yet deployed:** live is still `4a659f6`, release directory `richStudio-4a659f68…-20261107T204421Z` under `/opt/richStudio/releases/`; previous release `e22b285` kept. Server preflight passed for `9f4cd8c`; the owner runs the sudo deploy.
+- Site https://hurlab.med.und.edu/richStudio/ ; SSH juhur@100.94.67.89.
+- Shipped since 2026-10-30: reconciliation of the deployed compact-layout line with the workspace line (SPEC-WS-001..008), the UI restructure (SPEC-WS-013), species annotation packages with deploy-time library and runtime install (SPEC-WS-014), a custom-background self-check fix, per-species default gene ID type, and Run messages with gene-list selection kept after a run.
+- richStudio pins richR 0.1.6. richR v0.2.1 is released (tag commit `1f10a29646e546047634de4426dedfcbfa9982b7`) and is not adopted.
+- Records: SPEC-WS-001..008, 013 and 014 are marked completed. SPEC-WS-009..012 are unchanged.
 
 ## 3. Execution Plan Status
 
-Statuses last updated 2026-10-30 20:43 CDT.
+Statuses last updated 2026-12-24.
 
 | Phase | Status | Current note |
 |---|---|---|
-| Compact plan, implementation and independent review | Completed | Seven static UIs and append-only CSS, sourcee8 |
-| Scoped local verification | Completed with recorded gap |32density/protected+6primitive browser passes;2native launch failures retained |
-| Exact-source server preflight / wrapper checks | Completed |Preflight/Shiny construction PASS; recovery11tests and wrapper10controls |
-| Owner-run deployment | Completed |New e8 release; previous4bc retained |
-| Actual public/native verification | Completed |15public passes; source/runtime/7installed UI checks pass |
-| GitHub CI deployment prerequisite | Superseded |Explicit owner policy removes request/review/poll/wait |
-| Further development / integration / formal release | Not started in this scope |Owner selects; no automatic merge, release or redeployment |
+| SPEC-WS-001..008 and reconciliation | Completed | On main |
+| SPEC-WS-013 UI restructure (M0-M8) | Completed | Deployed at 141e095; owner-run unfamiliar-user sessions still open (OD-7) |
+| SPEC-WS-014 annotation packages (M1, M2) | Completed | Deployed; live yeast runtime install observed |
+| Follow-ups: gene ID default, Run messages | Completed | Deployed at e22b285 and 4a659f6 |
+| Log-wording change 9f4cd8c | Merged, not deployed | Owner sudo deploy, then live check |
+| richR 0.2.1 adoption (SPEC-WS-015) | Planned, SPEC not written | Measured 0.1.6-vs-0.2.1 comparison in progress; owner policy decision pending |
+| SPEC-WS-009, 010, 012, 011 | Not completed | Order in section 4 |
 
 ## 4. Outstanding Work
 
-All entries updated 2026-10-30 20:43 CDT; reference PROJECT_LOG.md Session 2026-10-30 20:43 CDT.
+All entries updated 2026-12-24, in order; reference PROJECT_LOG.md Session 2026-12-24.
 
-- **Open:** agree the next scope with the owner; no further implementation was assigned at close.
-- **Open if selected:** diagnose the two retained local native200%zoom launch failures and reconcile compact SPEC progress. SIGTRAP was pre-page; AF_UNIX path length remains a hypothesis, not an established cause or product defect.
-- **Deferred:** main integration/formal release and retained-worktree disposition are separate work. Do not remove worktrees until branches are remotely integrated.
-- Historical WS activation/deployment/CI holds are not fresh assignments; do not reopen completed items.
+1. Deploy `9f4cd8c` (owner sudo) and run the live check.
+2. richR 0.2.1 adoption (SPEC-WS-015, not written yet).
+3. SPEC-WS-009: figure controls, provenance-aware export.
+4. SPEC-WS-010: clustering chooser, named run comparison.
+5. SPEC-WS-012: legacy session bridge; starts with a proceed/hold measurement.
+6. SPEC-WS-011, last: integrated usability, accessibility and release verification, including the owner-run unfamiliar-user sessions (SPEC-WS-013 OD-7, umbrella AC-012).
+
+Known small items:
+
+- Dot-plot title is clipped on the left at 1440 px.
+- `design-system.spec.ts:803` zoom tests fail only under WSL.
+- GitHub Actions stays disabled by owner decision; the local gate is used instead.
+- Merged remote `WT-*` branches are not yet deleted (owner decision).
+- SPEC-COMPACTUI-001 record reconciliation and its two local native-zoom launch failures (recorded 2026-10-30) have no later resolution in these records.
 
 ## 5. Risks, Open Questions, Assumptions
 
-- **Resolved, 2026-10-30 20:43 CDT:** agent prepares and verifies the deployment script; owner executes sudo on the server. Passwordless sudo is not a required agent capability.
-- **Resolved, 2026-10-30 20:43 CDT:** retain local/server checks, but do not launch, review, poll or wait for GitHub CI as a deployment gate. Never fabricate ci.ok.
-- **Mitigated, 2026-10-30 20:43 CDT:** compact wrapper `/home/juhur/richStudio-deploy-compact-e8fef99/deploy.sh` is consumed. Do not rerun it or the older4bc wrapper. Future release preparation must pin a new source and the then-current live target.
-- **Open, 2026-10-30 20:43 CDT:** preserve local failed-zoom receipts/scratch. No successful zoom or application regression is inferred from them.
-- **Open, 2026-10-30 20:43 CDT:** not every scientific input, concurrent load, browser or journal print reduction is verified. No new inference/heavy2000-row export/live rollback was run for compact deployment.
-- **Mitigated, 2026-10-30 20:43 CDT:** retain this tree and heatmap-legibility. Prior immutable manuscript archive stays in the latter at `.moai/reports/richStudio-manuscript-figures-20261030.tar.gz`,140982334bytes,SHA256 `b5e59be8426abc6093440dc4363cf8138cf6042a33a5e720541b8e667dd99bb3`. This close did not rehash or regenerate it.
+- **Open, 2026-12-24:** adopting richR 0.2.1 changes results in ways an argument cannot undo (adjusted p-value family, Reactome gene sets and ids, KEGG names/levels). This comes from a source-level analysis; the measured comparison is not finished.
+- **Open, 2026-12-24:** owner decision on the adoption policy.
+- **Open:** default gene ID types for the twelve species that were not installed on 2026-11-06 were not measured; they rely on the Run-time keytype check.
+- **Open:** the cause of the one observed first Run click with no message was not determined. A silent exit on empty selection was found and now shows a message (4a659f6).
+- **Note:** rolling back to a release without the annotation library (`141e095` or earlier) restores the "Package 'org.Hs.eg.db' is not installed" failure (`docs/quality/ws014-m1-deploy-record.md` section 6).
+- **Standing:** agent prepares and verifies the deployment script; owner executes sudo on the server. Do not request, poll or wait for GitHub CI as a deployment gate. `.rds` session upload stays refused.
 
 ## 6. Verification Status
 
-Session evidence recorded 2026-10-30 20:43 CDT; not a new full-suite measurement.
+Evidence recorded 2026-11-05 to 2026-12-24; earlier runs are carried from their records, not re-run.
 
-- Public Playwright15/15 at1440x900,1280x720,375x667: all seven menus, initial/populated Enrich, full review, preview/commit, keyboard/navigation/resize and method Reset. Zero skips/retries/flaky cases or console/page errors.
-- Public HTTPS/CSS200, TLSverify0; CSS34803bytes matches the approved digest.
-- Independent native audit:275tracked Git files,274immutable exact; sole explicit exclusion is historical logs/PROJECT_LOG_2026-H1.md removed by runtime-log recreation. Code root-owned/read-only; logs app-writable.
-- R4.6.1, private richStudio0.1.6/richR0.1.5/richCluster2.0.1/bioAnno0.99.45; seven installed UI bodies/formals equal deployed source.
-- Actual worker2320774 ->2320770 ->serviceMainPID2320697; its three native DLLs use the new release. PIDs are point-in-time observations, not fixed restart prerequisites.
-- Observed local browser descendants and three Playwright workers exited; production R left intact.
-- Local ledger38PASS/2native-launchFAIL; rendered-control59/primitive138R assertions pass. Actual27R-file LSP diagnostics0/syncPASS; AST26documents/0findings/negative canary; ASCII pass. Air's sole protected Save-helper indentation matches baseline.
-- Reports: `docs/quality/compact-workspace-post-deployment-20261030.md`, `docs/quality/compact-workspace-layout-20261030.md`.
-- Evidence: `.moai/reports/layout-density/{impl,qa,tooling,deployment,post-deploy}/`; independent final native/public reports are post-deploy/native/report.md and post-deploy/browser/report.md.
-- Unobserved in this scope: full R suite/check/coverage, native zoom success, real rollback, exhaustive science/network/concurrency. No GitHub CI review is needed.
+- `9f4cd8c`: full testthat from a clean export on richR 0.1.6, 4862 passed, 0 failed, 0 errors (4 NOT_CRAN-gated tests rerun with NOT_CRAN=true, passed). Server preflight PASS.
+- Last recorded full browser gate (`94d6e6f`, SPEC-WS-014 M2): 189 passed, 3 failed (two WSL zoom cases and one timeout that passed on rerun).
+- Live checks: WS-014 human GO/Reactome runs and yeast runtime install; `e22b285` yeast gene ID default; `4a659f6` empty-selection message, selection kept after run, app-log lines.
+- Reports: `docs/quality/ws014-m1-deploy-record.md`, `docs/quality/ws014-m2-record.md`, `docs/quality/ux-review-2026-11-04-reconciled.md`.
+- Retained local evidence: `~/PROJECTS/20_libs/richStudio_worktree_evidence_20261105/` and `..._20261107/`.
+- Unobserved: live check of `9f4cd8c` (not deployed), a full browser gate on the follow-up commits (none recorded), measured richR 0.2.1 comparison results, unfamiliar-user sessions.
 
 ## 7. Restart Instructions
 
-Last updated: 2026-10-30 20:43 CDT. Say **resume**. Read project-root NEXT_SESSION.md,
-summarize in one line, CONFIRM before execution, verify its four preconditions and
-report drift. Matching prompts are saved in this worktree and original entry root;
-Claude auto-memory points at NEXT_SESSION.md first.
+Last updated: 2026-12-24. Say **resume**. Read project-root NEXT_SESSION.md,
+summarize in one line, CONFIRM before execution, verify its preconditions and
+report drift.
 
-Start in the authoritative worktree. Read this handoff and newest log entry,
-then agree the next outstanding scope with the owner. Do not redeploy, run a full
-local suite, activate GitHub CI, discard worktrees or repeat completed manuscript work
-as a default resume action.
+Work from `origin/main` in a new worktree. The primary checkout's local main is
+behind origin (do not switch/reset/stash it), and the compact-workspace-layout
+worktree named in section 1 was removed on 2026-11-05. Read this handoff and the
+newest log entry, then take section 4 in order. Do not deploy without the owner,
+run GitHub CI, or repeat completed work as a default resume action.

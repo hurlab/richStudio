@@ -7,6 +7,12 @@ Historical entries and checkpoints are preserved verbatim. Newest first.
 - logs/PROJECT_LOG_2026-H1.md — 10 sessions (2026-01 … 2026-05)
 
 ## Session Index (active, newest first)
+- 2026-12-24 — Log-wording change merged; richR 0.2.1 impact review (Claude Code)
+- 2026-11-07 — Gene ID default and Run messages deployed (Claude Code)
+- 2026-11-06 — SPEC-WS-014 species annotation packages deployed (Claude Code)
+- 2026-11-05 — SPEC-WS-013 completed, richR 0.1.6 pinned, deployed (Claude Code)
+- 2026-11-04 — SPEC-WS-013 UI restructure M0-M6 (Claude Code)
+- 2026-11-03 — Workspace/deployed-line reconciliation and SPEC-WS-013 plan (Claude Code)
 - 2026-10-30 20:43 CDT — Compact layout deployed and publicly verified
 - 2026-10-30 — Heatmap readability fix (Hur Harness)
 - 2026-10-30 — Production deployment verification (Codex)
@@ -17,6 +23,55 @@ Historical entries and checkpoints are preserved verbatim. Newest first.
 - 2026-10-21 late — SPEC-WS-003 implemented locally; scope ws003-navigation STOP5 (Claude Code)
 - 2026-10-21 21:02 CDT — SPEC-WS-002 accepted via acceptance-recovery scope (Claude Code)
 - 2026-10-21 15:56 CDT — Corrected hosted packets retained; STOP5 preserved and session closed
+
+---
+
+## Session 2026-12-24 — Log-wording change merged; richR 0.2.1 impact review (Claude Code)
+
+- Log-wording change `9f4cd8c` (committed 2026-11-07): full testthat from a clean export on richR 0.1.6 4862 passed, 0 failed, 0 errors (4 NOT_CRAN-gated tests rerun with NOT_CRAN=true, passed). PR #8 merged by fast-forward; origin/main = 9f4cd8c. Server preflight PASS.
+- Not deployed: live is still 4a659f6 (release suffix 20261107T204421Z); the owner runs the sudo deploy.
+- richR v0.2.1 is released (tag commit 1f10a29646e546047634de4426dedfcbfa9982b7); richStudio still pins 0.1.6. Source-level impact analysis: adoption changes results in ways an argument cannot undo (adjusted p-value family, Reactome gene sets and ids, KEGG names/levels).
+- In progress: measured 0.1.6-vs-0.2.1 comparison. Pending: owner decision on the adoption policy. Planned: SPEC-WS-015 (not written).
+- Records: handoff and log brought up to date; SPEC-WS-001..008, 013, 014 marked completed.
+- Outstanding, in order: deploy 9f4cd8c and live check; richR 0.2.1 adoption; SPEC-WS-009; SPEC-WS-010; SPEC-WS-012; SPEC-WS-011 last (includes owner-run unfamiliar-user sessions).
+
+## Session 2026-11-07 — Gene ID default and Run messages deployed (Claude Code)
+
+- SPEC-WS-014 M2 deploy (release stamp 20261107T010654Z, UTC) and AC-028 live yeast runtime install recorded (76c3347). The first yeast analysis failed with "Invalid keytype: SYMBOL"; the GENENAME rerun succeeded.
+- Per-species default gene ID type and pre-run keytype check (a71e493, e22b285; PR #6). Preflight PASS, owner-deployed, live yeast checks passed.
+- Run never stops silently and the gene-list selection is kept after a run (4a659f6; PR #7). testthat 4758 passed, 0 failed, 2 known environment errors; preflight PASS; owner-deployed; live check passed. Disabling Run on empty selection was dropped because a second owner of the button broke 11 job tests.
+- One first Run click with no message was not reproduced; its cause was not determined.
+- Seven merged worktrees removed; ignored evidence moved to `~/PROJECTS/20_libs/richStudio_worktree_evidence_20261107/`. Local WT-* branches kept.
+- Log-wording change 9f4cd8c committed and pushed on WT-run-log-wording; full suite, PR, preflight and deploy left open.
+
+## Session 2026-11-06 — SPEC-WS-014 species annotation packages deployed (Claude Code)
+
+- Custom-background self-check states `padj = NULL` (fcf91c8; PR #3, merged by the owner).
+- richR v0.2.0 was released; a read-only impact analysis was done and adoption was not started.
+- Live defect found: the release library lacked org.Hs/Mm/Rn.eg.db and reactome.db, so human GO runs failed. SPEC-WS-014 written and audited (v0.3.3).
+- M1 (deploy-time annotation library, cache, Reactome attach): preflight PASS, PR #4 merged, owner-deployed 846f0b9, live human GO/Reactome checks succeeded.
+- M2 (runtime install of allowlisted species packages): preflight PASS, PR #5 merged at 94d6e6f. R suite 4733 tests, 0 failed, 2 known errors; browser gate 189 passed, 3 failed (two WSL zoom cases, one timeout that passed on rerun).
+- Records: `docs/quality/ws014-m1-deploy-record.md`, `docs/quality/ws014-m2-record.md`.
+
+## Session 2026-11-05 — SPEC-WS-013 completed, richR 0.1.6 pinned, deployed (Claude Code)
+
+- SPEC-WS-013 M7 and M8 accepted (ff6d083, 5808d13, 8441e55, 7d778b3; SPEC v0.3.8).
+- richR pin moved to v0.1.6 (66f64f5, 40b7c55). testthat on the 0.1.6 library 4335 passed, 0 failed, 2 environment errors.
+- PR #2 merged (141e095). Owner deployed it (release stamp 20261106T001912Z, UTC); live check passed, including a 55.9 MB upload accepted and 62.1 MB refused.
+- Noted: Dot-plot title clipped on the left at 1440 px.
+- 57 worktrees removed; ignored content, including the manuscript figure archive, moved to `~/PROJECTS/20_libs/richStudio_worktree_evidence_20261105/`. About 48 KB of one nested temporary directory was lost through an ordering error.
+
+## Session 2026-11-04 — SPEC-WS-013 UI restructure M0-M6 (Claude Code)
+
+- UX re-review of the reconciled tree (ab4e509); SPEC-WS-013 revised through audit and based on the reconciled integration, including the SPEC-WS-008 results explorer (7c631a4). Owner approved implementation.
+- M0-M6 implemented with fixes: baseline, presentation quick wins, one visual system, figure legibility, context bar and job tray, task stepper and Data step.
+- Owner applied nginx `client_max_body_size 64M` for /richStudio/. Defaults recorded: 58 MB upload, .rds refused, GitHub Actions stays disabled (local gate).
+
+## Session 2026-11-03 — Workspace/deployed-line reconciliation and SPEC-WS-013 plan (Claude Code)
+
+- Merged the deployed compact-workspace line 1538100 into the workspace integration 081ef06 (681a041), with fixes for upload size from the resource policy, refused .rds explanation, result tracking through project files and the matching test (87bd062, 587bd15, e0d8ff7).
+- Planned the UI/UX restructure as SPEC-WS-013 (6173bb8).
+- Also on this line since the previous entry: PR #1 (2026-10-31, richR install instructions point at hurlab/richR); SPEC-WS-008 results explorer commits dated 2026-10-26 (a548351, fb9e5be), merged on 2026-11-04.
 
 ---
 

@@ -170,8 +170,10 @@ compare_table <- function(old, new, route) {
   note <- character()
   columns <- character()
   done <- function() list(fail = fail, note = note, columns = columns)
+  # A side without a table compares nothing, even when both failed the same way.
   if (!is.data.frame(old) || !is.data.frame(new)) {
-    if (!identical(old, new)) fail <- "error: one side failed or the two errors differ"
+    text <- function(x) if (is.data.frame(x)) "a table" else paste(x, collapse = " ")
+    fail <- sprintf("error: 0.1.6 side gave %s; candidate side gave %s", text(old), text(new))
     return(done())
   }
   if (!identical(names(old), names(new))) {

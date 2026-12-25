@@ -80,16 +80,16 @@ richR_available <- FALSE
 bioAnno_available <- FALSE
 
 richR_installed <- requireNamespace("richR", quietly = TRUE)
-richR_supported <- richR_installed && utils::packageVersion("richR") >= "0.1.5"
+richR_supported <- richR_installed && utils::packageVersion("richR") >= "0.2.1"
 if (richR_supported) {
   library(richR)
   richR_available <- TRUE
 } else if (richR_installed) {
-  message("Note: richR 0.1.5 or newer is required for enrichment analysis.")
-  message("Update with: remotes::install_github('hurlab/richR@cd058a6105aa0427ec9fea9d63e26e007401a23f')")
+  message("Note: richR 0.2.1 or newer is required for enrichment analysis.")
+  message("Update with: remotes::install_github('hurlab/richR@1f10a29646e546047634de4426dedfcbfa9982b7')")
 } else {
   message("Note: richR package not installed. Enrichment analysis features will be limited.")
-  message("Install with: remotes::install_github('hurlab/richR@cd058a6105aa0427ec9fea9d63e26e007401a23f')")
+  message("Install with: remotes::install_github('hurlab/richR@1f10a29646e546047634de4426dedfcbfa9982b7')")
 }
 
 if (requireNamespace("bioAnno", quietly = TRUE)) {

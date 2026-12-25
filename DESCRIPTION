@@ -22,7 +22,7 @@ License: GPL-3
 URL: https://github.com/hurlab/richStudio
 BugReports: https://github.com/hurlab/richStudio/issues
 Depends:
-    R (>= 4.0.0)
+    R (>= 4.6.0)
 Imports:
     shiny (>= 1.7.0),
     shinydashboard,
@@ -30,7 +30,7 @@ Imports:
     shinyWidgets,
     shinyjqui,
     Rcpp,
-    richR (>= 0.1.5),
+    richR (>= 0.2.1),
     bioAnno,
     dplyr,
     tibble,
@@ -73,7 +73,7 @@ RoxygenNote: 7.3.3
 VignetteBuilder: knitr
 Config/testthat/edition: 3
 Remotes:
-    hurlab/richR@cd058a6105aa0427ec9fea9d63e26e007401a23f,
+    hurlab/richR@1f10a29646e546047634de4426dedfcbfa9982b7,
     hurlab/richCluster@a0d1f630fbe64089ab38516116b78962672e6349,
     guokai8/bioAnno@3c8936033b806b9f40c7028faa80e4971f6d0859
 biocViews:

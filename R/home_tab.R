@@ -228,7 +228,7 @@ home_tab_ui <- function(
               href = "https://github.com/hurlab/richR",
               target = "_blank",
               link_icon("github"),
-              "richR (0.1.5+)"
+              "richR (0.2.1+)"
             )),
             tags$li(tags$a(
               href = "https://github.com/guokai8/bioAnno",

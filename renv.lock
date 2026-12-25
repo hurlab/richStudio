@@ -6208,17 +6208,16 @@
     },
     "richR": {
       "Package": "richR",
-      "Version": "0.1.6",
+      "Version": "0.2.1",
       "Source": "GitHub",
       "Type": "Package",
-      "Title": "Function Enrichment analysis and Network construction",
+      "Title": "Function Enrichment Analysis and Network Construction",
       "Author": "Kai Guo [aut], Junguk Hur [aut, cre]",
       "Maintainer": "Junguk Hur <junguk.hur@med.und.edu>",
       "Description": "Provides functions for functional enrichment analysis (ORA) via hypergeometric testing, Gene Set Enrichment Analysis (GSEA), and kappa-score-based term clustering. Provides publication-ready visualizations including bar plots, dot plots, network graphs, heatmaps, and cluster plots. Includes a color-enhanced UpSet plot for set intersection visualization.",
       "License": "GPL-3",
-      "LazyData": "TRUE",
       "Depends": [
-        "R (>= 3.5.0)"
+        "R (>= 4.6)"
       ],
       "Imports": [
         "methods",
@@ -6239,7 +6238,9 @@
         "GGally",
         "rlang",
         "S4Vectors",
-        "sna"
+        "sna",
+        "digest",
+        "jsonlite"
       ],
       "LinkingTo": [
         "Rcpp"
@@ -6254,15 +6255,14 @@
         "reactome.db"
       ],
       "VignetteBuilder": "knitr",
-      "RoxygenNote": "7.3.3",
-      "biocViews": "",
+      "biocViews": "GeneSetEnrichment, Pathways, GO, KEGG, Visualization, Software",
       "Encoding": "UTF-8",
       "RemoteType": "github",
       "RemoteHost": "api.github.com",
       "RemoteUsername": "hurlab",
       "RemoteRepo": "richR",
-      "RemoteRef": "cd058a6105aa0427ec9fea9d63e26e007401a23f",
-      "RemoteSha": "cd058a6105aa0427ec9fea9d63e26e007401a23f"
+      "RemoteRef": "1f10a29646e546047634de4426dedfcbfa9982b7",
+      "RemoteSha": "1f10a29646e546047634de4426dedfcbfa9982b7"
     },
     "rlang": {
       "Package": "rlang",

@@ -209,7 +209,7 @@ test_that("REQ-001 M15 enabled Home markup meets the accessibility contract", {
                                      html, perl = TRUE))[[1]]
   expect_identical(trimws(gsub("\\s+", " ", gsub("<[^>]+>", "", links))),
                    c("Hur Lab Homepage", "richStudio on GitHub", "richCluster",
-                     "richR (0.1.5+)", "bioAnno", "Hur Lab"))
+                     "richR (0.2.1+)", "bioAnno", "Hur Lab"))
   expect_false(any(grepl("aria-label", links, fixed = TRUE)))
   # Info box titles: the colour sits on a child span, because .box-title is
   # #fff !important on the info header; the primary title keeps its 5.12:1 white.

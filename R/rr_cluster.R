@@ -377,8 +377,8 @@ cluster_rich_r <- function(merged_gs, params, gs_names) {
 
   # richCluster names rows by Annot, so a repeated key stops it with a raw R
   # error. Old and new KEGG results with a renamed pathway repeat one. The job
-  # panel shows only the first line (at most 300 characters), so the advice
-  # comes first.
+  # panel shows only the first line (at most 300 characters), so what is wrong
+  # and what to do come before the pathway list. A repeat can have other causes.
   keys <- as.character(merged_gs$Annot)
   repeated <- unique(keys[!is.na(keys) & duplicated(keys)])
   if (length(repeated)) {
@@ -388,7 +388,10 @@ cluster_rich_r <- function(merged_gs, params, gs_names) {
       sprintf("%s (%s)", key, paste(labels, collapse = " / "))
     }, character(1))
     others <- length(repeated) - 2L
-    stop("Run the older gene list again on the current version. ",
+    stop("A pathway key appears more than once in the combined input. ",
+         "Common cause: a renamed pathway. ",
+         "Run the older gene list again on the current version, ",
+         "or remove the repeated rows. ",
          "Repeated pathway: ", paste(named, collapse = ", "),
          if (others > 0L) sprintf(" and %d others", others),
          call. = FALSE)

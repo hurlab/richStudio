@@ -537,3 +537,18 @@ test_that("AC-003 rows with equal p-values keep the richR 0.1.6 order", {
   expect_identical(richr_adoption_route_diff(actual, "reactome",
                                              richr_adoption_golden("reactome")), character(0))
 })
+
+# ---- a repeated key that no rename caused ----------------------------------------
+
+test_that("AC-017 (b) the message is also true for one table that repeats a pathway", {
+  table <- data.frame(Annot = c("04145", "04145", "04110"),
+                      Term = c("Phagosome", "Phagosome", "Cell cycle"),
+                      GeneID = "g1,g2", Pvalue = 0.01, Padj = 0.02)
+  stopped <- tryCatch(richStudio::perform_clustering(table, "richR", list()), error = function(e) e)
+  shown <- richStudio:::workspace_jobs_error_summary(stopped)
+  expect_match(shown, "A pathway key appears more than once in the combined input.",
+               fixed = TRUE)
+  expect_match(shown, "Common cause: a renamed pathway.", fixed = TRUE)
+  expect_match(shown, "or remove the repeated rows.", fixed = TRUE)
+  expect_match(shown, "Repeated pathway: 04145 (Phagosome)", fixed = TRUE)
+})
